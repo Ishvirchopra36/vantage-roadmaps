@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vantage Coding Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafafa;color:#111;padding:24px;max-width:900px;margin:0 auto}
+h1{font-size:20px;font-weight:600;margin-bottom:6px}
+.sub{font-size:13px;color:#666;margin-bottom:12px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.theme-btn{font-size:11px;padding:5px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111;cursor:pointer}
+.std-box{border:1px solid #EF9F27;border-radius:10px;background:#FAEEDA;padding:14px;margin-bottom:20px}
+.std-t{font-size:13px;font-weight:600;color:#633806;margin-bottom:6px}
+.std-p{font-size:12px;color:#854F0B;line-height:1.7}
+.phase{margin-bottom:28px}
+.ph-hdr{padding:12px 16px;border-radius:10px 10px 0 0;margin-bottom:0}
+.l1{background:#EEEDFE;border:1px solid #AFA9EC}
+.l2{background:#E1F5EE;border:1px solid #5DCAA5}
+.l3{background:#FAEEDA;border:1px solid #EF9F27}
+.ph-t{font-size:13px;font-weight:600;color:#111;margin-bottom:3px}
+.ph-s{font-size:11px;color:#555}
+.ph-body{border:1px solid #e5e7eb;border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.wk{border-bottom:1px solid #e5e7eb}
+.wk:last-child{border-bottom:none}
+.wk-hd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer;background:#fff;gap:8px}
+.wk-hd:hover{background:#f9f9f9}
+.wk-lbl{font-size:12px;font-weight:600;color:#111}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid #e5e7eb;background:#f4f4f4;color:#666}
+.arr{font-size:11px;color:#999;transition:transform .2s;flex-shrink:0}
+.arr.o{transform:rotate(180deg)}
+.wk-bd{display:none;padding:0 14px 12px;background:#fff}
+.wk-bd.o{display:block}
+.prompts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pc{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.ph2{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;background:#f9f9f9;gap:6px}
+.ph2:hover{background:#f1f1f1}
+.pt{font-size:12px;font-weight:600;color:#111;flex:1}
+.pm{font-size:11px;color:#999}
+.pv{font-size:11px;color:#999;transition:transform .2s;flex-shrink:0}
+.pv.o{transform:rotate(180deg)}
+.pb{display:none;padding:10px 12px;background:#fff}
+.pb.o{display:block}
+pre{background:#f6f6f6;border:1px solid #e5e7eb;border-radius:6px;padding:10px;font-size:11px;font-family:'Courier New',monospace;white-space:pre-wrap;word-break:break-word;line-height:1.6;color:#111;margin-bottom:6px}
+.cpb{font-size:11px;padding:4px 10px;border-radius:5px;border:1px solid #e5e7eb;background:transparent;color:#666;cursor:pointer;float:right;margin-bottom:4px}
+.cpb:hover{background:#f1f1f1}
+.cpb.ok{color:#16a34a;border-color:#bbf7d0}
+.note{font-size:11px;color:#555;line-height:1.5;margin-top:5px;clear:both;padding:7px 10px;background:#eff6ff;border-radius:5px;border-left:2px solid #3b82f6}
+.ms{display:inline-block;background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:600;margin-top:6px;clear:both}
+.ctx-box{background:#f4f4f4;border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-bottom:16px}
+.ctx-box p{font-size:12px;color:#555;line-height:1.6}
+.always{border:1px solid #e5e7eb;border-radius:10px;margin-bottom:16px;overflow:hidden}
+.always-hd{padding:10px 14px;background:#f9f9f9;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.always-hd:hover{background:#f1f1f1}
+.always-bd{display:none;padding:10px 14px;background:#fff}
+.always-bd.o{display:block}
+.chk{width:14px;height:14px;accent-color:#111;cursor:pointer;flex-shrink:0}
+.done .wk-lbl,.done .pt,.done .always-title{text-decoration:line-through;opacity:.6}
+</style>
+</head>
+<body>
+<h1>Vantage — Coding Roadmap</h1>
+<p class="sub">3 launches. Expand weeks → expand prompts → copy. Check items off as you finish; progress saves in your browser.</p>
+<div class="top-actions">
+<button class="theme-btn" onclick="resetProgress()">Reset all checks</button>
+</div>
+
+<div class="std-box">
+<div class="std-t">After every prompt — run these 2 standard follow-ups</div>
+<div class="std-p">
+<strong>Changelog prompt:</strong> "Handle changelog publishing end-to-end automatically. 1) Generate a new MDX entry in /content/changelog/ with exact frontmatter schema (date, version optional, type, title, summary). 2) Add precise factual bullets with file names and user-visible behavior changes. 3) Ensure /app/(marketing)/changelog/page.tsx renders the new entry. 4) If git is available, commit with message 'chore(changelog): [title]' and push to main so the site deploys automatically. 5) Return a completion report: files changed, final MDX content, commit hash, and deploy URL/status. Do not ask me to paste anything manually."<br><br>
+<strong>Explain prompt:</strong> "Teach back what you just built so I can maintain it myself. For every changed file: purpose (1 sentence), inputs/outputs, data flow, key edge cases, and what breaks if removed. Then give me: (1) one small safe refactor I can do myself, (2) one verification checklist I should run, and (3) 3 interview-style questions about this exact implementation with ideal answers."
+</div>
+</div>
+
+<div class="always">
+<div class="always-hd" onclick="togA(this)">
+<span class="always-title" style="font-size:13px;font-weight:600">Prompt amplifier — use when any roadmap prompt feels too short</span>
+<span style="font-size:11px;color:#999">▼</span>
+</div>
+<div class="always-bd">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">Amplify this prompt before coding</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Take this roadmap prompt and upgrade it before implementation:
+[PASTE ORIGINAL PROMPT]
+
+Upgrade rules:
+1) Rewrite with explicit scope boundaries (what is in/out).
+2) Add strict acceptance criteria (functional, UX, error handling, mobile).
+3) Add required file list and expected responsibilities per file.
+4) Add API contract details (input/output types, status codes, validation).
+5) Add data safety constraints (auth, RLS, service-role handling, secrets).
+6) Add performance constraints (timeouts, query limits, cache behavior).
+7) Add test plan: happy path + edge cases + failure cases.
+8) Add "definition of done" checklist and final verification steps.
+
+Then implement only after showing the upgraded prompt first.</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ctx-box">
+<p><strong>Non-negotiables to keep in every prompt:</strong> always include full user context in AI/job routes via buildUserContext + formatContextForPrompt; optimize every API route (auth, validation, timeout, structured error response, logging, rate limits, no unbounded selects); pricing must match waitlist (Free: 10 resume tailorings, 10 cover letters, 20 auto-apply, 150 tracked applications, 2 strategy reports, 15 networking drafts, 5 interview sessions, email support; Pro: unlimited for those + priority support at $8/month); add FREEMIUM_ENABLED env toggle (false = completely free/unlimited, true = freemium+Stripe enforcement); brand is black/white-first with both dark and light modes and no generic purple gradient templates, no fake testimonials, and strong mobile UX.</p>
+</div>
+
+<div class="always">
+<div class="always-hd" onclick="togA(this)">
+<span class="always-title" style="font-size:13px;font-weight:600">Context-setter — paste at start of every Copilot session</span>
+<span style="font-size:11px;color:#999">▼</span>
+</div>
+<div class="always-bd">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">Session context</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm building Vantage — a job application platform for students. Stack: Next.js 14 App Router, TypeScript, Tailwind CSS, Supabase (auth + db + storage), Vercel, Groq API (llama-3.3-70b-versatile) switching to Gemini later.
+
+Structure:
+/app/(auth)/ — login, signup
+/app/(dashboard)/ — protected pages
+/app/(marketing)/ — public pages (landing, blog, changelog)
+/app/admin/ — my analytics only
+/app/api/ — API route handlers
+/lib/supabase/client.ts — browser client
+/lib/supabase/server.ts — server client
+/lib/groq.ts — AI helper
+/lib/analytics.ts — event tracking
+/components/ — shared UI
+/content/blog/ — MDX blog posts
+/content/changelog/ — MDX changelog entries
+
+Rules:
+- Supabase SERVER client in server components and API routes only
+- Supabase BROWSER client only in 'use client' components
+- Never expose SUPABASE_SERVICE_ROLE_KEY to browser
+- All AI calls go through /app/api/ routes, never from client
+- TypeScript everywhere, no 'any' unless truly unavoidable
+- Tailwind only, no inline styles
+- No HTML form tags — onClick handlers + controlled inputs
+- Pricing (waitlist): Free $0/mo = 10 tailorings, 10 cover letters, 20 auto-apply credits, 150 tracked apps, 2 strategy reports, 15 networking drafts, 5 interview sessions; Pro $8/mo = unlimited everything + priority support
+- FREEMIUM_ENABLED env toggle: if false => all unlimited + no Stripe gating; if true => enforce free limits + Stripe Pro upgrade paths
+- ALL AI/job routes must include buildUserContext(userId) and formatContextForPrompt(ctx)
+- ALL API routes must use requireAuth, validateBody, withTimeout, logRoute, structured apiResponse helpers, explicit select columns, and route-level limits/caching where relevant
+- UI design direction: black/white brand, polished light/dark mode, no default Tailwind look, no fake testimonials, and mobile-first reliability
+- After generating any file, wait for me to confirm I understand it</pre>
+</div>
+</div>
+</div>
+</div>
+
+<div class="always">
+<div class="always-hd" onclick="togA(this)">
+<span class="always-title" style="font-size:13px;font-weight:600">Hands-on mode — 12 assigned parts for you to code yourself</span>
+<span style="font-size:11px;color:#999">▼</span>
+</div>
+<div class="always-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 1 — .env.local validation helper (Week 1)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm coding this myself: /lib/validateEnv.ts
+
+This runs on startup (server-side). Export a function that validates all required env vars exist:
+- NEXT_PUBLIC_SUPABASE_URL (starts with https)
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY (never log this)
+- GROQ_API_KEY
+- ADMIN_USER_ID
+- NEXT_PUBLIC_APP_URL
+- FREEMIUM_ENABLED (true|false)
+- Optional: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (only required if FREEMIUM_ENABLED=true)
+
+If any required var is missing, throw with clear error message saying which ones. If optional vars missing for the current mode, warn but don't throw.
+
+Give me: function skeleton, error message template, usage example in /app/layout.tsx where it runs once.
+Then stop. After I paste my implementation, review for: completeness, error messaging clarity, security (no logging secrets), and startup placement.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 2 — ProfileForm client component (Week 2)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm coding /components/ProfileForm.tsx myself — client component.
+
+Props: initialData (Profile | null), onSave (data => Promise<void>).
+
+Fields: full_name (text), email (read-only), target_roles (tag input — comma or Enter to add/remove), skills (tag input), years_experience (number spinner), university (text), graduation_year (year picker), linkedin_url (URL).
+
+Rules:
+1) useState for all fields
+2) Tag inputs: onChange filter duplicates + lowercase, on enter key add new tag, show "X" button to remove each tag, max 10 tags per field
+3) Save button disabled while saving, shows spinner
+4) On save call onSave(data), then show success toast
+5) On error show toast + keep form data
+6) Mobile: stack all fields vertically, full width inputs
+
+Give me: component skeleton, tag input sub-component, prop types (TypeScript Profile interface).
+Stop. After I paste code, review against: form state management, tag input UX (no duplicates, enter key), error handling, mobile layout.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 4 — Tracker "Days Since" utility (Week 5)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm coding the "Days Since" formatting utility used in tracker rows.
+Please provide:
+- function signature: formatDaysSince(date: Date | string): string
+- date edge cases (today, yesterday, 1 week ago, 1 month ago, 6 months ago, null)
+- expected outputs for 8 sample dates in a test table
+- TypeScript type for return ('1d' | '3d' | '1w' | '2w' | '1m' | '2m' | '3m' | '6m' | '1y'+)
+After I paste my implementation, perform code review and patch suggestions only if necessary.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 5 — ScoreBadge + EmptyState components (Week 8)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm coding this myself: /components/ui/ScoreBadge.tsx and /components/ui/EmptyState.tsx.
+Give me:
+1) a minimal starter boilerplate for both files,
+2) exact prop types,
+3) 4 acceptance criteria for each,
+4) quick manual tests.
+Then stop and wait for my implementation.
+
+After I paste my code, run this review mode:
+- compare against acceptance criteria,
+- identify bugs/regressions,
+- suggest only minimal patches,
+- end with "ready to merge" or "needs changes".</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 3 — /api/remaining-uses route (Week 3)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm implementing /app/api/remaining-uses/route.ts myself.
+Coach me with:
+- route skeleton (requireAuth, response shape),
+- what to query from subscriptions table and calculate,
+- edge cases (missing subscription row, FREEMIUM_ENABLED=false, Pro user),
+- test cases for each edge case.
+Do not fully solve it until I show my attempt.
+Then review my final code against: correctness, security (only own user data), and quota math accuracy.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 6 — Toast hook + UI component (Week 6)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm implementing the Toast notification system myself:
+1) /components/ui/Toast.tsx — client component, renders a list of toast messages
+2) /lib/useToast.ts — custom hook
+
+Requirements:
+- useToast returns { showToast(message: string, type: 'success'|'error'|'info', duration?: number) => void }
+- Toast component: bottom-right corner, max 3 toasts stacked, each dismissible, auto-dismiss after 3s (or duration param), slide-in/out animation with Tailwind
+- Colors: success=green, error=red, info=blue
+- UseToast uses Context to manage toast state globally
+- Prevent duplicates by ID
+
+Give me: Hook skeleton, component skeleton, TypeScript types, how to integrate with app layout.
+Stop. After you submit, I'll review for: state management, animation smoothness, mobile positioning, context setup, memory leak prevention.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 7 — Mobile hamburger menu + drawer (Week 6)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm coding the mobile sidebar drawer myself:
+1) /components/MobileNav.tsx — hamburger button + slide-over drawer
+2) /components/MobileNavDrawer.tsx — content (same links as desktop Sidebar)
+
+Requirements:
+- Hidden on desktop (hidden sm:flex), hamburger icon visible only on mobile
+- On click: drawer slides in from left, overlays page, has backdrop (semi-transparent black), close button inside drawer header
+- Drawer content: same nav links as Sidebar, user profile section, Sign out
+- Close on: close button, clicking backdrop, or navigating to a link
+- No scroll body while drawer is open
+- Drawer CSS: z-50, 70vw wide (max 280px), smooth slide animation
+
+Give me: hamburger button component, drawer component skeleton, backdrop component, CSS transitions.
+Stop. After code submission, review for: responsive visibility, click handlers, backdrop interaction, scroll lock, z-index layering, mobile UX.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 8 — Blog category filter component (Week 7)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm building the blog category filter tabs myself.
+
+Part of /app/(marketing)/blog/page.tsx — a client component.
+
+Props: posts (BlogPost[]), onFilterChange (selectedCategory: string | 'All') => void
+
+Requirements:
+- Tab row: "All" | "Product" | "Research" | "Company" | "News" | "Insights"
+- Active tab underlined in black, others neutral gray
+- onClick: set selected category, call onFilterChange
+- Parent filters the post list client-side based on selection
+- Mobile: tabs still horizontal but with overflow scroll if needed
+- No page navigation — just visual filtering
+
+Give me: component skeleton, useState setup, filtering logic, TypeScript types for BlogPost.
+Stop. After you submit, I'll review for: state management, filtering accuracy, tab styling, mobile overflow handling, performance on 50+ posts.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 9 — Interview voice mode UI state (Month 4)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm implementing the client-side state machine for interview voice mode myself.
+
+Component: /components/InterviewVoiceMode.tsx
+
+States: idle | listening | transcribing | ready | error
+
+Requirements:
+- useState for current state + transcript text
+- Buttons: "Start listening" (idle) → "Stop" (listening), transcript shows live if available
+- On voice capture end: → transcribing state, show "Processing..."
+- After AI processes: → ready state, show full transcript, "Use this" + "Try again" buttons
+- Error state: show error message, "Retry" button
+- Fallback if browser has no speech API support: show message, disable voice, offer text input instead
+- Mobile: full-width audio widget, large tap targets
+
+Give me: state diagram, component skeleton, event handlers, TypeScript type for state.
+Stop. After you submit, review for: state transitions, race conditions (double-click), speech API error handling, mobile sizing, fallback UX.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 10 — Tracker UI row component (Week 5)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm building the tracker table row component myself.
+
+Component: /components/ApplicationRow.tsx
+
+Props: app (ApplicationRow), onStatusChange (id, newStatus), onDelete (id), onEdit (id)
+
+Requirements:
+- Table cells: Company | Role | Status | ATS Score | Date Applied | Days Since | Actions
+- Status: clickable pill that cycles through applied → interviewing → offer → rejected → ghosted → applied (wraps around)
+- On status change: optimistic update, then PATCH /api/applications/[id]
+- ATS Score: colored badge (0-49 red, 50-74 amber, 75-100 green), or "Score" link if no score
+- Date Applied: formatted as "Jan 24, 2025"
+- Days Since: use your formatDaysSince utility (hidden on mobile via Tailwind hidden sm:table-cell)
+- Actions: inline edit notes icon, delete icon with confirm modal
+- Row hover: subtle background highlight
+- Mobile: stack vertically, full width, smaller font
+
+Give me: component skeleton, prop types, status cycling logic, optimistic update pattern.
+Stop. After code submission, review for: state management, PATCH error recovery, mobile layout shift, accessibility (tap targets 44px+).</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 11 — Mobile audit test framework (Week 8)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm running a mobile audit on the entire app at 375px and fixing issues.
+
+Create /MOBILE_AUDIT.md document in repo root listing every page with:
+- [ ] Page name
+- [ ] Visual layout (grid/stack/scroll?)
+- [ ] Tap targets 44px+?
+- [ ] Readable font size?
+- [ ] Inputs full width?
+- [ ] Tables scroll or collapse?
+- [ ] Images responsive?
+- [ ] Issues found: [list]
+- [ ] Fixes applied: [list]
+
+Pages to audit: /login, /signup, /dashboard, /tailor, /tracker, /ats, /profile, /blog, /changelog.
+
+Then go fix every issue you find (grid-cols-2, hidden sm:table-cell, overflow-x-auto, min-h-11 for tap targets, etc.).
+
+Give me: audit checklist template, priority matrix (critical/high/medium), fix patterns.
+After you submit the audit markdown + code fixes, I'll review for: completeness, thoroughness, and UX improvements on actual iPhone SE (375px).</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">👤 Assigned task 12 — Error boundary + global error handling (Week 8)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm implementing app-wide error boundaries and Sentry-like logging myself.
+
+Files to create/update:
+1) /app/error.tsx — global error boundary component (RSC error handler)
+2) /lib/errorHandler.ts — error logger + formatter
+3) Update all fetch calls to use this error handler
+
+Requirements for error.tsx:
+- 'use client', accepts error + reset
+- Shows user-friendly error message, not stack trace
+- "Try again" button calls reset()
+- Log to errorHandler on mount
+
+errorHandler exports:
+- captureError(error, context?: {route, userId, action}): void — formats + logs error
+- getErrorMessage(error): string — user-friendly message
+- isNetworkError(error): boolean
+- isFreeplanLimit(error): boolean (if 429/quota hit)
+
+Give me: error.tsx skeleton, errorHandler skeleton, TypeScript error types.
+Stop. After code submission, review for: error message clarity, logging completeness, user safety (no secrets in logs), mobile error display.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">Universal stuck helper (for any assigned task)</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>I'm stuck on assigned task [X]. Here is my code + error: [PASTE].
+Coach mode only:
+1) identify root cause,
+2) smallest fix,
+3) why it works,
+4) one follow-up check question to confirm I understand.
+Avoid rewriting the full feature unless unavoidable.</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr l1">
+<div class="ph-t">Launch 1 — Preparation layer · Weeks 1–8</div>
+<div class="ph-s">Resume tailoring · ATS scoring · Cover letters · App tracking · Blog + Changelog · Ship</div>
+</div>
+<div class="ph-body">
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 1 — Project setup</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Next.js init</span><span class="tag">Supabase</span><span class="tag">Groq</span><span class="tag">Analytics</span><span class="tag">API utils</span><span class="tag">Vercel</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.1 — Initialize Next.js project <span class="pm">~20 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Scaffold a new Next.js 14 project called "vantage" with App Router, TypeScript, Tailwind CSS. Give me the exact terminal commands. After scaffolding create these folders inside /app: (auth), (dashboard), (marketing), admin, api. Also create /content/blog/ and /content/changelog/ at the project root. Create root layout.tsx with system font stack, neutral background (#fafafa), metadata title "Vantage" and description "Apply smarter. Get hired faster." No extra libraries yet. Show every file created.</pre>
+<p class="note">Ask Copilot: "what does the (marketing) route group do vs (auth) and (dashboard)?" before moving on.</p>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.2 — Supabase client setup <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Install @supabase/supabase-js and @supabase/ssr. Create:
+
+/lib/supabase/client.ts — browser client via createBrowserClient. Export createClient() using NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.
+
+/lib/supabase/server.ts — server client via createServerClient. Export async createClient() reading cookies from next/headers.
+
+/lib/supabase/middleware.ts — exports updateSession helper.
+
+/middleware.ts at project root — calls updateSession, protects /dashboard and /admin routes, redirects unauthenticated to /login. Does NOT protect (marketing) routes — blog and changelog must be publicly accessible.
+
+Show me what to add to .env.local and explain each variable.</pre>
+<p class="note">Critical: understand why there are two Supabase clients before moving on. Wrong client = silent auth bugs.</p>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.3 — Groq AI helper <span class="pm">~20 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Install groq-sdk. Create /lib/groq.ts — server-side only, warning comment at top.
+
+Export:
+generateText(systemPrompt: string, userPrompt: string, maxTokens = 2000): Promise<string> — calls groq.chat.completions.create with model "llama-3.3-70b-versatile", returns text, throws descriptive error on failure.
+
+generateJSON<T>(systemPrompt: string, userPrompt: string): Promise<T> — same but forces model to return ONLY valid JSON (no markdown, no backticks). Parses and returns typed result. Throws with raw response if JSON.parse fails.
+
+Add GROQ_API_KEY to .env.local. Show a typed usage example.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.4 — Analytics event tracker <span class="pm">~20 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>SQL for Supabase:
+Table events: id uuid pk default gen_random_uuid(), user_id uuid references auth.users not null, event_name text not null, properties jsonb default '{}', created_at timestamptz default now(). RLS: users insert own rows only, nobody selects.
+
+Create /lib/analytics.ts:
+EventName union type: 'signed_up' | 'completed_profile' | 'uploaded_resume' | 'parsed_job' | 'ats_score_checked' | 'tailored_resume' | 'generated_cover_letter' | 'logged_application' | 'updated_app_status' | 'viewed_strategy_feedback' | 'auto_applied' | 'application_question_answered' | 'networking_message_generated' | 'interview_question_generated' | 'job_discovered' | 'upgraded_to_pro' | 'cancelled_subscription'
+
+track(eventName: EventName, properties?: Record<string, unknown>): Promise<void> — gets current user from Supabase browser client, inserts event. Fails silently — never throws.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.5 — API optimization helpers <span style="color: #16a34a; font-weight: 600;">👤 #1</span> <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create these utility files used across all API routes:
+
+/lib/withTimeout.ts — export function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> that rejects with a descriptive error if promise exceeds ms.
+
+/lib/validateRequest.ts — export function validateBody<T>(body: unknown, required: (keyof T)[]): { valid: true; data: T } | { valid: false; error: string }
+
+/lib/apiResponse.ts — export helpers: ok(data, status=200), err(message, status), unauthorized(), notFound(resource), rateLimited(), serverError(e)
+
+/lib/requireAuth.ts — export async function requireAuth(): Promise<{user: User} | {error: NextResponse}> using Supabase server client.
+
+/lib/logger.ts — export logRoute(route: string, userId: string, durationMs: number, status: number): Promise<void>. SQL for route_logs table: route text, user_id uuid, duration_ms int, status_code int, created_at timestamptz. No RLS.
+
+Show me how all five are used together in a single example API route.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.6 — Vercel deploy <span class="pm">~15 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Walk me through deploying to Vercel from GitHub — no code, just exact steps:
+1. Create GitHub repo and push local project
+2. Connect to Vercel
+3. Which env vars to add in Vercel dashboard
+4. Known Supabase auth cookie issues on Vercel and fixes
+Every git push to main should auto-deploy.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">1.7 — Roadmap hub for all HTML roadmaps <span class="pm">~25 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create a static roadmap hub page so I can navigate all roadmap files and deploy on GitHub Pages.
+
+Inputs: vantage_coding_roadmap.html, vantage_founder_roadmap.html, vantage_business_roadmap.html, vantage_social_content_roadmap.html.
+
+Build:
+1) index.html at project root with clean black/white-first UI, dark/light toggle, and 4 clear cards linking to each roadmap file.
+2) Add "Open roadmap" buttons + short one-line description for each card.
+3) Add a persistent progress summary widget that reads each page's localStorage check state and shows percent complete per roadmap.
+4) Ensure all links work on GitHub Pages (relative paths only, no server routing assumptions).
+5) Provide exact Git commands to deploy via gh-pages or /docs strategy.
+
+Do all file creation/editing for me and then show me final tree + deploy steps.</pre>
+<span class="ms">Milestone — project live on Vercel, auto-deploys working</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 2 — Auth + profile + resume upload</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">DB tables</span><span class="tag">Login/signup</span><span class="tag">Profile + user context</span><span class="tag">PDF upload</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">2.1 — Auth + profile tables SQL</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>SQL with RLS (users access own rows only):
+
+profiles: id uuid pk references auth.users on delete cascade, full_name text, email text, target_roles text[], years_experience int, skills text[], linkedin_url text, university text, graduation_year int, updated_at timestamptz default now(). RLS: users read/update own row. Give me the trigger that auto-creates a profile row on new auth.users signup.
+
+resumes: id uuid pk default gen_random_uuid(), user_id uuid references auth.users, file_url text, file_name text, raw_text text, is_base boolean default true, created_at timestamptz.
+
+subscriptions: id uuid pk, user_id uuid references auth.users unique, plan text default 'free', status text default 'active', stripe_subscription_id text, monthly_ai_uses int default 0, monthly_ai_uses_reset_at timestamptz default now(), created_at timestamptz, cancelled_at timestamptz.
+
+SQL to create private Supabase Storage bucket "resumes" with policy: users only access files where path starts with their user ID.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">2.2 — Login + signup pages <span class="pm">~45 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(auth)/login/page.tsx and /app/(auth)/signup/page.tsx. Both 'use client'.
+
+Login: centered card max-width 400px, Vantage wordmark top, "Welcome back" heading, email + password inputs (controlled useState), sign-in button calls supabase.auth.signInWithPassword, redirects to /dashboard on success, inline error on failure, link to /signup.
+
+Signup: same design. Full name, email, password, confirm password. Validates passwords match. Calls supabase.auth.signUp. On success redirects to /dashboard/profile?new=true. Link to /login.
+
+Both: no form tags. Button disabled + spinner while loading. Tailwind only.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">2.3 — Profile page + user context builder <span style="color: #16a34a; font-weight: 600;">👤 #2</span> <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASK #2: ProfileForm component included below</strong>
+
+Create /lib/userContext.ts — server-side only (warning comment at top).
+
+Export async function buildUserContext(userId: string): Promise<UserContext> that fetches in parallel via service role client:
+1. Profile row
+2. Base resume raw_text (is_base=true, latest)
+3. Application history summary: total count, response_rate ((interviewing+offer)/total*100), status_breakdown, most_applied_roles (top 3 by count), most_successful_roles (top 2 where status in interviewing/offer)
+4. ATS score summary: avg_overall_score, avg_keyword_score, avg_format_score, common_missing_keywords (top 8 most frequent across all missing_keywords arrays), avg_improvement (tailored score - base score avg where both exist for same job)
+5. Subscription plan
+
+Export formatContextForPrompt(ctx: UserContext): string that formats all of this into a clean text block for AI prompts. Include: candidate profile section, application history section, ATS performance section, resume summary (first 3000 chars of raw_text).
+
+TypeScript interface UserContext with all fields nullable/optional for new users.
+
+Then create /app/(dashboard)/profile/page.tsx — server component fetching profile. If ?new=true show welcome banner. Renders ProfileForm client component with tag inputs for skills and target_roles, all profile fields, save via server action, success toast, calls track('completed_profile') on first save.</pre>
+<p class="note">buildUserContext is used by every AI route. It's what makes Vantage not a GPT wrapper — every AI call knows the user's full history.</p>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">2.4 — Resume upload + PDF parsing <span class="pm">~45 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /components/ResumeUpload.tsx — client component. Drag-and-drop zone, PDF only, max 5MB. On upload: (a) uploads to Supabase Storage at {userId}/resume-{timestamp}.pdf, (b) calls POST /api/parse-resume with signed URL, (c) saves to resumes table with file_url, file_name, raw_text, (d) calls track('uploaded_resume'). Shows progress 0-100%. If resume exists shows "Replace" option.
+
+Create /app/api/parse-resume/route.ts — POST { fileUrl: string }. Use requireAuth, logRoute, withTimeout(fetch, 10000). Fetch PDF as buffer, extract text with pdf-parse (install it), return { text: string, pageCount: number }. Return 401 if no user.</pre>
+<span class="ms">Milestone — sign up, fill profile, upload resume end to end</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 3 — Job parsing + all tables + rate limiting</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">All tables SQL</span><span class="tag">Job URL parser</span><span class="tag">Rate limiting</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">3.1 — All remaining tables SQL <span class="pm">run in Supabase</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>SQL with RLS (users access own rows only). Create all tables now for all 3 launches:
+
+jobs: id uuid pk, user_id uuid references auth.users, url text, title text, company text, location text, employment_type text, required_skills text[], nice_to_have_skills text[], years_experience_required int, key_responsibilities text[], company_description text, raw_text text, created_at timestamptz.
+
+documents: id uuid pk, user_id uuid references auth.users, job_id uuid references jobs, type text CHECK (type IN ('tailored_resume','cover_letter')), content text, skill_gaps text[], version int default 1, created_at timestamptz.
+
+ats_scores: id uuid pk, user_id uuid references auth.users, job_id uuid references jobs, resume_id uuid references resumes, document_id uuid references documents, overall_score int CHECK (overall_score between 0 and 100), keyword_score int, format_score int, experience_score int, skills_score int, missing_keywords text[], present_keywords text[], suggestions text[], scored_at timestamptz default now().
+
+applications: id uuid pk, user_id uuid references auth.users, job_id uuid references jobs, company text not null, role text not null, job_url text, status text default 'applied' CHECK (status IN ('applied','interviewing','rejected','offer','ghosted')), applied_date date default now(), resume_doc_id uuid references documents, cover_letter_doc_id uuid references documents, ats_score_id uuid references ats_scores, notes text, deleted_at timestamptz, created_at timestamptz.
+
+application_questions: id uuid pk, user_id uuid references auth.users, job_id uuid references jobs, application_id uuid references applications, question text not null, generated_answer text, user_edited_answer text, is_used boolean default false, created_at timestamptz.
+
+outreach_messages: id uuid pk, user_id uuid references auth.users, contact_name text, contact_title text, contact_company text, contact_linkedin_url text, message_type text CHECK (message_type IN ('connection_request','cold_email','follow_up')), generated_message text, user_edited_message text, sent boolean default false, sent_at timestamptz, job_id uuid references jobs, created_at timestamptz.
+
+interview_sessions: id uuid pk, user_id uuid references auth.users, job_id uuid references jobs, questions jsonb, practice_answers jsonb, feedback jsonb, created_at timestamptz.
+
+job_feed_items: id uuid pk, user_id uuid references auth.users, external_job_id text, source text, title text, company text, location text, url text, employment_type text, relevance_score int, is_saved boolean default false, is_dismissed boolean default false, raw_data jsonb, fetched_at timestamptz default now().
+
+strategy_feedback: id uuid pk, user_id uuid references auth.users unique, feedback jsonb, generated_at timestamptz default now().
+
+costs: route text, user_id uuid, estimated_tokens int, created_at timestamptz. No RLS.</pre>
+<p class="note">Create all tables now. Much easier than migrating later with real user data.</p>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">3.2 — Job URL parser API <span class="pm">~45 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/parse-job/route.ts — POST { url: string }. Use requireAuth, validateBody, logRoute, withTimeout(fetch, 10000).
+
+Step 1: Fetch content via Jina.ai — withTimeout(fetch('https://r.jina.ai/' + url), 10000). Returns clean markdown of any webpage, no API key needed.
+
+Step 2: generateJSON with system "You are a job description parser. Return only valid JSON." extracting: title, company, location, employment_type, required_skills (string[]), nice_to_have_skills (string[]), years_experience_required (number|null), key_responsibilities (string[], max 8), company_description (string, 2-3 sentences).
+
+Step 3: Save to jobs table. Return saved row including id. Track 'parsed_job'.
+
+Errors: Jina fails → err('Could not fetch job posting — try pasting the description directly', 400). JSON parse fails → serverError(e).</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">3.3 — Rate limiting <span style="color: #16a34a; font-weight: 600;">👤 #3</span> <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASK #5: /api/remaining-uses route included below</strong>
+
+Create /lib/rateLimit.ts:
+
+Create FREEMIUM_ENABLED in env and enforce globally:
+- FREEMIUM_ENABLED=false: return allowed true for every feature, skip Stripe checks, product is fully free/unlimited.
+- FREEMIUM_ENABLED=true: enforce feature-specific free quotas and Pro unlimited.
+
+Implement feature-based counters with monthly reset:
+- resume_tailorings: 10/month
+- cover_letters: 10/month
+- auto_apply_credits: 20/month
+- strategy_feedback_reports: 2/month
+- networking_drafts: 15/month
+- interview_prep_sessions: 5/month
+
+checkFeatureRateLimit(userId: string, feature: FeatureKey): Promise<{ allowed: boolean; remaining: number; plan: 'free'|'pro' }> — create free subscription row if missing.
+
+For application tracker cap: free users can track max 150 non-deleted applications; Pro unlimited.
+
+getRemainingUses(userId: string): Promise<Record<FeatureKey, number>>
+
+Create /app/api/remaining-uses/route.ts returning all feature remaining counts + applications remaining. Show me how to use checkFeatureRateLimit in multiple routes with rateLimited() from apiResponse.ts.</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 4 — Core AI: ATS scoring + tailoring + cover letters</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">ATS API</span><span class="tag">Tailor API</span><span class="tag">Cover letter API</span><span class="tag">Tailor UI</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">4.1 — ATS score API <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/ats-score/route.ts — POST { jobId: string, resumeId?: string, documentId?: string }.
+Must include: requireAuth, validateBody, checkFeatureRateLimit(userId, 'resume_tailorings') or a dedicated ats_checks feature, withTimeout, logRoute, structured apiResponse helpers, and explicit column selects. One of resumeId or documentId required.
+
+Fetch job (verify belongs to user). Fetch resume text: documentId → documents.content, resumeId → resumes.raw_text. Call buildUserContext(userId).
+
+SYSTEM: "You are an ATS (Applicant Tracking System) expert. Analyze resumes against job descriptions objectively. Return only valid JSON."
+
+USER: "Score this resume against this job 0-100.
+JOB: Title: [title], Company: [company], Required skills: [required_skills], Responsibilities: [key_responsibilities], Experience required: [years_experience_required] years.
+[formatContextForPrompt(ctx) — candidate section only]
+RESUME: [resume text]
+Return JSON: overall_score (int 0-100), keyword_score (int 0-100), format_score (int 0-100), experience_score (int 0-100), skills_score (int 0-100), missing_keywords (string[], max 10), present_keywords (string[], max 10), suggestions (string[], max 6 each under 20 words)"
+
+withTimeout(generateJSON, 30000). Save to ats_scores. Track 'ats_score_checked' with overall_score. TypeScript interface ATSScore.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">4.2 — Resume tailoring API <span class="pm">most important prompt</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/tailor-resume/route.ts — POST { jobId: string }.
+Must include: requireAuth, validateBody, checkFeatureRateLimit(userId, 'resume_tailorings'), withTimeout, logRoute, structured apiResponse helpers, and explicit select columns only.
+
+Call buildUserContext(userId). Use formatContextForPrompt(ctx) as candidate section in every prompt.
+
+SYSTEM: "You are an expert resume writer for students and new graduates. Rules: (1) Never fabricate experience or skills not in the original resume. (2) Preserve the candidate's authentic voice. (3) Reorder, reword, restructure existing content freely. (4) Incorporate job keywords naturally — no stuffing. (5) Return only the resume text. (6) End with exactly: SKILL_GAPS: [comma-separated missing required skills]"
+
+USER: "[formatContextForPrompt(ctx)]
+JOB: [title] at [company]. Required skills: [required_skills]. Responsibilities: [key_responsibilities]
+Instructions: Reorder bullets to lead with most relevant experience. Adjust summary if present."
+
+withTimeout(generateText, 30000). Parse SKILL_GAPS before saving. Save to documents. After saving internally call /api/ats-score with new documentId. Track 'tailored_resume'. Return { document, skillGaps: string[], atsScore: ATSScore }.</pre>
+<p class="note">Test with a real resume and real job before moving on. If output sounds generic the prompts need tuning.</p>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">4.3 — Cover letter API <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/generate-cover-letter/route.ts — POST { jobId: string }. Same auth + rate limit + logRoute.
+
+buildUserContext(userId).
+
+SYSTEM: "You are an expert cover letter writer. Rules: (1) First person, confident, direct. (2) Never use 'I am excited to apply', 'I am passionate about', 'I would be a great fit'. (3) Sound like a real person. (4) Exactly 3 paragraphs: why this company/role (reference something real), most relevant experience with one specific achievement, brief confident close. (5) Max 250 words. Return only the cover letter text."
+
+USER: "[formatContextForPrompt(ctx)]
+JOB: [title] at [company]. Company: [company_description]. Key requirements: [first 4 required_skills]"
+
+withTimeout(generateText, 30000). Save to documents. Track. Return document.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">4.4 — Tailor page UI with ATS <span class="pm">~2 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/tailor/page.tsx — client component. Three-step flow (useState currentStep 1|2|3).
+
+STEP 1: Job URL input + "Parse job" → POST /api/parse-job, spinner. On success: job preview card with title, company, location, required_skills badges. Inline error. Toggle to paste-textarea if URL fails.
+
+STEP 2: Collapsed job card. Remaining uses from /api/remaining-uses. Three buttons: "Check ATS score" (calls /api/ats-score with base resumeId, shows score inline without moving to step 3), "Tailor my resume" (primary, calls /api/tailor-resume), "Generate cover letter" (calls /api/generate-cover-letter). Each has own loading state.
+
+STEP 3 (after tailoring or cover letter): Tabs "Tailored Resume" | "ATS Score" | "Cover Letter" (only show generated tabs).
+
+ATS SCORE TAB: Large overall_score colored (0-49 red, 50-74 amber, 75-100 green). 2x2 sub-score grid as small progress bars: Keyword, Format, Experience, Skills. Present keywords as green badges. Missing as red badges. Numbered suggestions. If both base and tailored scores exist: "Base: 54 → Tailored: 78 (+24 points)" before/after comparison.
+
+TAILORED RESUME TAB: Scrollable preformatted monospace text. Copy button. Skill gap amber badges below.
+
+COVER LETTER TAB: Scrollable text. Copy button.
+
+Bottom: "Log this application" inline form — company (pre-filled), role (pre-filled), date, status dropdown → POST /api/applications → success + link to /tracker.</pre>
+<span class="ms">Milestone — full tailor → ATS → cover letter flow end to end</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 5 — Application tracker</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Applications API</span><span class="tag">Tracker UI</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">5.1 — Applications CRUD API <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/applications/route.ts:
+GET — fetch all non-deleted applications for current user, ordered by applied_date desc. Join jobs for title/company. Join ats_scores on ats_score_id for overall_score. Return typed ApplicationRow[].
+POST — create application. Body: { company, role, job_url?, job_id?, status, applied_date, notes?, ats_score_id? }. Return created row.
+
+Create /app/api/applications/[id]/route.ts:
+PATCH — update. Verify belongs to user. If status updated call track('updated_app_status'). Return updated row.
+DELETE — set deleted_at = now(). Return 204.
+
+Use requireAuth, validateBody, logRoute. TypeScript interface ApplicationRow including joined ats overall_score.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">5.2 — Tracker UI <span style="color: #16a34a; font-weight: 600;">👤 #4,#5</span> <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASKS #3 & #10: Days Since utility + Tracker row component included below</strong>
+
+Create /app/(dashboard)/tracker/page.tsx — client component.
+
+HEADER: "Applications" title, status filter dropdown (All/Applied/Interviewing/Rejected/Offer/Ghosted), "Log application" button.
+
+INLINE FORM (toggle): Company, Role, Job URL (optional), Date Applied (default today), Status select, Notes textarea. POST /api/applications on submit, optimistic add, hide on success.
+
+STATS BAR: "X total" | "X% response rate" ((interviewing+offer)/total*100) | "X active interviews" | "Avg ATS: X".
+
+TABLE: Company | Role | Status | ATS Score | Date Applied | Days Since | Actions.
+Status badges: applied=blue, interviewing=amber, offer=green, rejected=gray, ghosted=muted. Click cycles status, immediately PATCHes, optimistic + revert on fail.
+ATS Score: colored badge (red/amber/green). No score: "—" with "Score" link → /tailor?jobId=[id].
+Days Since: "3d", "2w", "1m". Hide on mobile.
+Actions: inline notes editor, delete with confirm.
+Filter client-side. Empty state with button → /tailor.</pre>
+<span class="ms">Milestone — core tracking loop complete</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 6 — Dashboard + sidebar + ATS optimizer</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Sidebar nav</span><span class="tag">Main dashboard</span><span class="tag">ATS history page</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">6.1 — Sidebar + layout <span style="color: #16a34a; font-weight: 600;">👤 #6,#7</span> <span class="pm">~45 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASK #7: Mobile hamburger menu + drawer included in mobile section below</strong>
+
+Create /components/Sidebar.tsx — client component, 240px fixed left, desktop only.
+
+Links (usePathname for active): Vantage wordmark → /dashboard, Dashboard, Jobs → /jobs, Tailor + Score → /tailor, Applications → /tracker, ATS Optimizer → /ats, Strategy → /strategy, Profile → /profile.
+
+Bottom: user initials avatar (neutral monochrome), email muted, Sign out (supabase.signOut() → /login), free users compact quota summary (Tailor 7/10, Cover 6/10, Auto-apply 18/20, Strategy 1/2, Networking 9/15, Interview 3/5, Tracker 92/150), "Upgrade to Pro" button (free users only) → /api/stripe/checkout.
+
+Mobile (<768px): hidden, top navbar with hamburger → slide-over drawer.
+
+Create /app/(dashboard)/layout.tsx wrapping all dashboard pages. Desktop: main offset by sidebar width. Mobile: normal padding.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">6.2 — Main dashboard <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/page.tsx — server component. Fetch in parallel: profile, all applications, recent documents (last 10), subscription, recent ats_scores (last 5 joined with jobs).
+
+Calculate: total_applications, response_rate, active_interviews, tailorings_this_week, avg_ats_score.
+
+Render: greeting (morning/afternoon/evening + first_name), 2x2 stat cards (Total Applications, Response Rate, Active Interviews, Avg ATS Score), onboarding card if no apps → /tailor, Recent Applications (last 5 with ATS badge), ATS Score History (last 3), profile incomplete banner if skills/target_roles empty → /profile.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">6.3 — ATS optimizer page <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/ats/page.tsx — client component.
+
+SECTION 1 — Score history: all ats_scores joined with jobs and documents. Table: Job | Company | Resume type (Base / Tailored v1 etc) | Overall | Keyword | Format | Experience | Skills | Date. If base + tailored for same job: show "Base: 54 → Tailored: 78 (+24)".
+
+SECTION 2 — Score a resume: job dropdown, resume version dropdown, "Run ATS check" → POST /api/ats-score. Result inline.
+
+SECTION 3 — Insights (5+ scores): avg tailored score, avg improvement, top 3 missing keywords, format tip based on avg format_score.</pre>
+<span class="ms">Milestone — full dashboard and ATS optimizer live</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 7 — Blog + Changelog (marketing pages)</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">MDX setup</span><span class="tag">Blog index</span><span class="tag">Blog post</span><span class="tag">Changelog</span><span class="tag">Marketing layout</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">7.1 — MDX setup <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Install @next/mdx @mdx-js/react @mdx-js/loader remark-frontmatter remark-mdx-frontmatter gray-matter. Configure next.config.ts to support MDX files.
+
+Create /lib/mdx.ts with:
+
+getBlogPosts(): reads all .mdx files from /content/blog/, parses frontmatter, returns array sorted by date desc. Frontmatter fields: title (string), date (string YYYY-MM-DD), category (string: 'Product'|'Research'|'Company'|'News'|'Insights'), author (string), readTime (string e.g. "5 min"), excerpt (string), slug (string — derived from filename).
+
+getBlogPost(slug: string): returns full MDX content + frontmatter for a single post.
+
+getChangelog(): reads all .mdx files from /content/changelog/, parses frontmatter, returns sorted by date desc. Frontmatter: date, version (optional string), type ('Feature'|'Update'|'Fix'|'Improvement'|'Major Release'), title, summary.
+
+TypeScript interfaces BlogPost and ChangelogEntry matching those fields.
+
+Show me example .mdx files for both blog and changelog matching those frontmatter fields exactly.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">7.2 — Blog index page <span style="color: #16a34a; font-weight: 600;">👤 #8</span> <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASK #8: Blog category filter component included below</strong>
+
+Create /app/(marketing)/blog/page.tsx — server component. Calls getBlogPosts().
+
+Layout:
+- Featured row: 2 most recent posts as large side-by-side cards. Each: category badge, title, excerpt, author, date, read time.
+- Newsletter section: "Subscribe to our newsletter", email input + Subscribe button (console.log for now).
+- Category filter tabs: All | Product | Research | Company | News | Insights — useState client component for filtering.
+- Search input filtering posts by title — client-side.
+- All posts list: date·category, title, author, read time. Click → /blog/[slug].
+
+Fully statically generated — no dynamic data fetching at request time. Install @tailwindcss/typography for prose styling.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">7.3 — Blog post page <span class="pm">~45 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(marketing)/blog/[slug]/page.tsx — server component. Calls getBlogPost(slug). Renders MDX content.
+
+Layout: "← Blog" back link, category badge + date + read time row, large h1 title, author row, MDX content with Tailwind prose classes, "More articles" (3 same-category posts) at bottom.
+
+Create /components/mdx/MDXComponents.tsx — custom components for h1-h3, p, code, pre, ul, ol, blockquote. Export as components object.
+
+generateStaticParams returning all blog slugs for static generation at build time. generateMetadata using post title and excerpt.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">7.4 — Changelog page <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(marketing)/changelog/page.tsx — server component. Calls getChangelog().
+
+Layout:
+- Header: "Changelog" h1, "Latest improvements, features, and fixes." subtitle, "Get started" button → /signup, "Docs" button → /docs placeholder.
+- Vertical timeline layout: entries newest first, subtle left border line running down the page.
+- Each entry: type badge colored by type (Feature=purple, Update=blue, Fix=red, Improvement=green, Major Release=indigo with gold border), date formatted "Jan 24, 2026", version string if present, title as h3, MDX content rendered below.
+- Entries with many bullet points: "Show more / Show less" toggle after 5 bullets — client component wrapper for this interaction only.
+
+Create /content/changelog/2025-launch1.mdx as the first entry covering all Launch 1 features: ATS scoring, resume tailoring, cover letters, application tracking, job parsing, dashboard, blog, changelog. Use the exact MDX frontmatter format from 7.1.
+
+generateStaticParams for static generation.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">7.5 — Marketing layout + nav <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(marketing)/layout.tsx — shared layout for all public pages.
+
+Header: Vantage logo left, nav links center (Product, Pricing, Blog, Changelog), "Sign in" → /login right, "Get started" button → /signup. Sticky on scroll, clean minimal.
+
+Footer: Vantage logo + tagline left: "Vantage - Your unfair advantage in job search". Make the tagline suffix configurable in code so it can be swapped to another 1-2 word phrase later. Link columns right (Product: Features, Pricing; Resources: Blog, Changelog; Company: About, Contact). Bottom row: "© 2025 Echelon, Inc." left, social links right (X, LinkedIn, Instagram, Discord). 
+
+Does NOT include dashboard Sidebar — completely separate layout tree.
+
+Blog and changelog pages automatically inherit this layout via Next.js route group nesting.</pre>
+<span class="ms">Milestone — blog and changelog live, publicly accessible, MDX-powered</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Week 8 — Polish + admin analytics + ship</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">UI components</span><span class="tag">Mobile audit</span><span class="tag">Admin dashboard</span><span class="tag">Security audit</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">8.1 — Shared UI components <span style="color: #16a34a; font-weight: 600;">👤 #9,#10,#11</span> <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASKS #4, #6, #12: ScoreBadge + EmptyState, Toast hook, Error boundary included below</strong>
+
+Create: /app/error.tsx (global error boundary), /app/loading.tsx (centered spinner), /components/ui/Spinner.tsx (size prop sm|md|lg), /components/ui/EmptyState.tsx (title, description, optional action), /components/ui/Toast.tsx + useToast hook (showToast, bottom-right, 3s dismiss, stack multiple), /components/ui/ScoreBadge.tsx (score number → colored pill red/amber/green).
+
+Then audit every fetch call in the app: try/catch everywhere, showToast on error, Spinner while loading, buttons disabled during async. List every file to modify and what changes.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">8.2 — Mobile audit <span style="color: #16a34a; font-weight: 600;">👤 #12</span> <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre><strong style="color: #16a34a; font-size: 12px; display: block; margin-bottom: 8px;">👤 SELF-CODE TASK #11: Mobile audit test framework + fixes</strong>
+
+Audit entire app at 375px. Fix: stat cards grid-cols-2 mobile, tracker table overflow-x-auto + hide Days Since (hidden sm:table-cell), ATS optimizer table overflow-x-auto + collapse sub-scores on mobile, tailor page stack three buttons vertically, all forms full width, px-4 mobile / px-8 desktop, min 44px tap targets, hamburger menu works. Blog and changelog pages: check they're readable on mobile too. List every issue found per page, fix them all.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">8.3 — Admin analytics dashboard <span class="pm">~2 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/admin/page.tsx — server component. Check current user ID === process.env.ADMIN_USER_ID → redirect to /dashboard if not. Use SUPABASE_SERVICE_ROLE_KEY client for all queries.
+
+REVENUE: MRR (active pro subs × $8), total subscribers, churn this month.
+USERS: Total registered, new this week vs last (% change), activation rate (users with tailored_resume event / total), WAU, MAU, stickiness (WAU/MAU%).
+RETENTION: Week-4 retention (signed up 28-35 days ago, % active this week), Week-2 retention.
+PRODUCT: Tailorings total + this week vs last, ATS scores run + avg score + avg improvement, cover letters, applications logged, top 5 job titles from events.properties, blog page loads if tracked.
+GROWTH TABLE (last 8 weeks): Week | New users | Tailorings | ATS scores | WAU | MRR with WoW % per column.
+RECENT EVENTS (last 30): timestamp, user first 8 chars, event_name, properties.
+Refresh button + "Last updated [time]".</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">8.4 — Pre-launch security audit</span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Full audit before launch. Every page and API route: SECURITY (routes missing auth? service role exposed client-side? env vars in Vercel?), VALIDATION (all input validated?), ERRORS (every async op has error state?), LOADING (buttons disabled while async?), EMPTY STATES (every list has one?), MOBILE (375px?), RATE LIMITING (checkFeatureRateLimit + FREEMIUM_ENABLED behavior correctly enforced?), PERFORMANCE (timeouts, explicit selects, list limits, cache headers), CONSOLE (stray logs?).
+
+Output format required:
+1) issue severity (critical/high/medium/low),
+2) affected file/route,
+3) exact fix,
+4) verification step.
+Then fix every issue and return a final pass report.</pre>
+<span class="ms">Milestone — Launch 1 live · post in UW Discord · onboard first 10 users</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr l2">
+<div class="ph-t">Launch 2 — Execution layer · Months 3–4</div>
+<div class="ph-s">Application automation · Job discovery · Strategy feedback · Stripe · Gemini switch</div>
+</div>
+<div class="ph-body">
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Month 3, Wk 1–2 — Application automation (critical missing feature)</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Question answerer API</span><span class="tag">Apply page UI</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">A1 — Application question answerer API <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/answer-question/route.ts — POST { jobId: string, applicationId: string, question: string }. requireAuth, validateBody, checkFeatureRateLimit(userId, 'auto_apply_credits'), withTimeout, logRoute. buildUserContext(userId).
+
+SYSTEM: "You are an expert job application assistant. Generate authentic, specific, concise answers. Rules: (1) Never fabricate experience not in the resume. (2) Sound like a real person. (3) Reference actual projects or experiences. (4) Under 150 words unless question requires more. (5) Return only the answer text."
+
+USER: "Answer this application question.
+QUESTION: [question]
+[formatContextForPrompt(ctx)]
+JOB: [title] at [company]. Requirements: [required_skills]"
+
+Save to application_questions. Track 'application_question_answered'. Return saved row.
+Also GET /app/api/answer-question?applicationId=[id] returning all questions for an application.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">A2 — Application automation page <span class="pm">~2 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/apply/[jobId]/page.tsx — client component.
+
+HEADER: Job title + company, "Ready to apply" badge.
+
+SECTION 1 — Application kit: three cards: Resume (tailored version preview, first 3 lines + Copy), Cover Letter (same), ATS Score (badge or "Check score" button → /tailor?jobId).
+
+SECTION 2 — Application questions: text input "Paste an application question" + "Generate answer" → POST /api/answer-question. List of all generated questions — each: question text, editable textarea (auto-saves user_edited_answer on blur via PATCH), Copy button.
+
+SECTION 3 — Submit checklist: manual checkboxes (Resume copied, Cover letter copied, Questions answered, Ready to submit). When all checked: "Mark as Applied" → PATCH /api/applications/[id] status='applied'.
+
+Add "Prepare application" button in tracker actions → /apply/[jobId]. Add "Apply Prep" to sidebar nav.</pre>
+<p class="note">This turns Vantage from a preparation tool into an execution system. The question answerer with full user context is the real differentiator.</p>
+<span class="ms">Milestone — application automation MVP live</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Month 3, Wk 3–4 — Job discovery feed</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Adzuna API</span><span class="tag">Relevance scoring</span><span class="tag">Job feed UI</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">B1 — Job discovery API <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Sign up for free Adzuna API at developer.adzuna.com. Add ADZUNA_APP_ID and ADZUNA_API_KEY to .env.local.
+
+Create /app/api/discover-jobs/route.ts — GET with optional ?refresh=true. requireAuth, logRoute.
+
+Step 1: buildUserContext(userId). Get target_roles and skills.
+
+Step 2: Only call Adzuna if refresh=true OR no items fetched in last 24h. For each target_role (max 3): fetch Adzuna CA jobs endpoint with the role as query. Combine results, deduplicate by external_job_id.
+
+Step 3: For each result call generateJSON to score relevance 0-100 with a reason string (under 15 words). Run these in parallel with Promise.all — don't score them sequentially.
+
+Step 4: Upsert to job_feed_items. Return sorted by relevance_score desc, excluding dismissed. Set Cache-Control: 'private, max-age=3600'.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">B2 — Job feed UI <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/jobs/page.tsx — client component.
+
+HEADER: "Job Feed", "Refresh" button (calls /api/discover-jobs?refresh=true with spinner), filter dropdown (All/Internship/Full-time/Co-op).
+
+JOB CARDS 2-col desktop / 1-col mobile: company, title, location, employment_type badge, relevance_score colored badge (red/amber/green), reason in muted italic, "View job" (opens url new tab), "Tailor resume" (→ /tailor?url=[job_url]), Save toggle (PATCH is_saved), Dismiss (PATCH is_dismissed, removes from feed).
+
+Filter client-side. Show saved items first. Empty state → /profile to add target roles.
+
+Track 'job_discovered' with relevance_score when user clicks "Tailor resume".</pre>
+<span class="ms">Milestone — discovery feed live, users can go feed → tailor → apply in one flow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Month 4 — Strategy feedback + Stripe + Gemini switch</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Strategy engine</span><span class="tag">Strategy page</span><span class="tag">Stripe</span><span class="tag">Gemini</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">C1 — Strategy feedback API <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/strategy-feedback/route.ts — GET. requireAuth, logRoute.
+
+Return 400 if under 15 applications. Check strategy_feedback table — return cached if generated_at is within last 5 applications (count apps since generated_at, if < 5 return cache).
+
+Build analytics: total, response_rate, status_breakdown, response_rate by role type (group by role field, calculate rate per group), avg ATS overall vs avg for interviewing/offer rows vs avg for rejected rows.
+
+SYSTEM: "You are a job search strategy advisor. Analyze data objectively. Return only valid JSON."
+USER: "[formatted analytics] Return JSON: top_insights (string[], 3 data-driven observations), focus_roles (string[], 2-3 by response rate), avoid_roles (string[], low response rate with reason), ats_insight (string, 1 sentence), top_suggestions (string[], 4 actionable each under 25 words), skill_gaps_to_fix (string[], most common missing_keywords)"
+
+Save to strategy_feedback. Track 'viewed_strategy_feedback'. Return feedback.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">C2 — Strategy page <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/strategy/page.tsx — server component.
+
+If under 15 applications: locked state with progress bar "X / 15 applications to unlock your strategy report."
+
+If unlocked: Key insights (3 highlighted cards), Where you're competitive (focus_roles green badges), Where to stop applying (avoid_roles red badges with reason), ATS pattern callout box, What to do next (numbered list), Skill gaps (amber badges + "Add to profile" link), "Last updated [date] · Refresh" at bottom (refresh calls /api/strategy-feedback and forces regeneration).
+
+Show lock icon on sidebar Strategy link until 15 apps reached.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">C3 — Stripe integration <span class="pm">~2 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Install stripe and @stripe/stripe-js. Add FREEMIUM_ENABLED, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, STRIPE_PRO_PRICE_ID to .env.local.
+
+/app/api/stripe/checkout/route.ts — POST. Creates Stripe Checkout for Pro ($8/month USD), success_url=/dashboard?upgraded=true, cancel_url=/dashboard. If FREEMIUM_ENABLED=false return 409 with message "Billing disabled in unlimited mode". Returns { url }.
+
+/app/api/stripe/webhook/route.ts — handles: customer.subscription.created (update subscriptions: plan='pro', status='active', stripe_subscription_id, current_period_end), customer.subscription.deleted (plan='free', status='cancelled', cancelled_at), customer.subscription.updated (status + period_end).
+
+/app/api/stripe/portal/route.ts — POST. Creates Stripe Customer Portal session. Returns { url }.
+
+/app/(dashboard)/billing/page.tsx — current plan, next billing date, "Manage subscription" button → portal. Add billing link to sidebar bottom.
+
+"Upgrade to Pro" button in sidebar (free users only) → calls /api/stripe/checkout and redirects to returned URL.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">C4 — Switch AI provider to Gemini <span class="pm">~30 min</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Refactor /lib/groq.ts into /lib/ai.ts — provider-agnostic. AI_PROVIDER env var: 'groq' or 'gemini'.
+
+Groq: keep current using groq-sdk, model 'llama-3.3-70b-versatile'.
+Gemini: install @google/generative-ai, model 'gemini-1.5-flash', add GEMINI_API_KEY to .env.local.
+
+Exported signatures stay identical: generateText(systemPrompt, userPrompt, maxTokens?) and generateJSON<T>(). Zero changes to any other file.
+
+Give me the terminal find-and-replace command to update all imports from lib/groq to lib/ai across the project.</pre>
+<span class="ms">Milestone — Launch 2 complete · users paying · automation + discovery live</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr l3">
+<div class="ph-t">Launch 3 — Complete system · Months 5–6</div>
+<div class="ph-s">Networking assistant · Interview prep · Auto-apply · Full 9-feature product</div>
+</div>
+<div class="ph-body">
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Month 5, Wk 1–2 — Networking assistant</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Outreach API</span><span class="tag">Networking UI</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">D1 — Outreach message generator API <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/generate-outreach/route.ts — POST { contactName: string, contactTitle: string, contactCompany: string, messageType: 'connection_request'|'cold_email'|'follow_up', jobId?: string }. requireAuth, validateBody, checkFeatureRateLimit(userId, 'networking_drafts'), withTimeout, logRoute. buildUserContext(userId).
+
+SYSTEM: "You are an expert networking message writer. Rules: (1) Sound human, not templated. (2) No 'I hope this message finds you well'. (3) Reference something specific about their role or company. (4) connection_request max 300 chars, cold_email max 150 words, follow_up max 80 words. Return only the message text."
+
+USER: dynamic based on messageType using formatContextForPrompt(ctx) for candidate details. For connection_request: brief intro, why connecting, specific reference to their role. For cold_email: intro, specific ask, why relevant. For follow_up: brief, references initial outreach.
+
+If jobId provided fetch job and include job context.
+Save to outreach_messages. Track 'networking_message_generated'. Return saved row.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">D2 — Networking page UI <span class="pm">~1.5 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/networking/page.tsx — client component.
+
+SECTION 1 — Generate: contact name, title, company, LinkedIn URL (optional), message type select, optional job select. "Generate" → POST /api/generate-outreach. Result in editable textarea. Copy + Save buttons.
+
+SECTION 2 — Contact tracker table: all outreach_messages. Columns: Contact | Title | Company | Type | Message preview | Sent toggle (PATCH sent=true+sent_at) | Date | Actions (view full message, generate follow-up pre-filling form, delete).
+
+SECTION 3 — Tips (fewer than 3 contacts): three static tip cards about networking strategy.
+
+Add "Networking" to sidebar nav.</pre>
+<span class="ms">Milestone — networking assistant live</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Month 5, Wk 3–4 — Interview preparation</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">Question generator API</span><span class="tag">Feedback API</span><span class="tag">Interview UI</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">E1 — Interview prep APIs <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/api/interview-prep/generate/route.ts — POST { jobId: string }. requireAuth, checkFeatureRateLimit(userId, 'interview_prep_sessions'), logRoute. buildUserContext(userId).
+
+SYSTEM: "You are an expert interviewer. Generate realistic questions based on the job and candidate's resume. Return only valid JSON."
+USER: "[formatContextForPrompt(ctx)] JOB: [full job details]. Return JSON: behavioral_questions (string[], 5 STAR-format), technical_questions (string[], 5 role-specific), role_specific_questions (string[], 3 company-specific), tips (string[], 3 prep tips specific to this role)"
+
+Save to interview_sessions (questions as jsonb). Track 'interview_question_generated'. Return session.
+
+Create /app/api/interview-prep/feedback/route.ts — POST { sessionId: string, question: string, answer: string }. requireAuth, logRoute. NO rate limit — encourage practice. buildUserContext(userId).
+
+generateJSON: { score: number 0-10, strengths: string[], improvements: string[], better_answer_hint: string under 30 words }. Save into session feedback jsonb at the question key. Return feedback object.</pre>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">E2 — Interview prep UI <span class="pm">~2 hours</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Create /app/(dashboard)/interview/page.tsx — client component. Two views: session list and active session.
+
+Voice mode requirements (must support both voice and text fallback):
+- Add "Voice mode" toggle in session view.
+- TTS asks each question out loud (Web Speech API speechSynthesis).
+- User can answer with microphone (Web Speech API SpeechRecognition where supported) OR typed textarea fallback.
+- Save transcript to practice_answers.
+- Feedback must include: conciseness score, filler word count (um, uh, like, you know), speaking pace estimate (words/minute from transcript length + recording duration), and clarity note.
+- If browser does not support speech APIs, show graceful fallback banner and continue with text mode.
+
+LIST VIEW: "Start new session" → job select dropdown → POST /api/interview-prep/generate → enters session view. Past sessions list: job title, company, date, completion % (answered/total questions).
+
+SESSION VIEW: Three tabs Behavioral | Technical | Role-specific. Each question: question text, "Practice" expand button → textarea + "Get feedback" → POST /api/interview-prep/feedback → score X/10 badge (colored), strengths as green bullets, improvements as amber bullets, better_answer_hint in subtle callout. Progress bar top: "X of Y questions practiced". Tips section at bottom.
+
+Add "Interview Prep" to sidebar nav.</pre>
+<span class="ms">Milestone — interview prep live, all 9 core features shipped</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wk">
+<div class="wk-hd" onclick="togW(this)">
+<span class="wk-lbl">Month 6 — Auto-apply engine + performance audit</span>
+<div style="display:flex;align-items:center;gap:8px">
+<div class="tags"><span class="tag">@sparticuz/chromium</span><span class="tag">Auto-fill route</span><span class="tag">Performance audit</span></div>
+<span class="arr">▼</span>
+</div>
+</div>
+<div class="wk-bd">
+<div class="prompts">
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">F1 — Auto-apply engine (Vercel-compatible) <span class="pm">research first</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Research task first (3 days): read Playwright stealth docs, Greenhouse/Lever/Workday ToS on automated form filling, how user-initiated automation differs from bots legally. Document findings before writing code.
+
+Compatibility fallback requirement: if Playwright on Vercel is unstable, propose and implement a free fallback:
+- Option A: keep Vercel, swap to Puppeteer-core + @sparticuz/chromium for the auto-fill route only.
+- Option B: keep Playwright, move only auto-fill worker to Render free tier (or Railway free tier if available), keep main app on Vercel.
+- Pick whichever passes reliability tests and document final decision with tradeoffs.
+
+When ready:
+
+Install @sparticuz/chromium playwright-core. Create /lib/browser.ts:
+import chromium from '@sparticuz/chromium'
+import { chromium as pw } from 'playwright-core'
+export async function getBrowser() {
+  return pw.launch({
+    args: chromium.args,
+    defaultViewport: chromium.defaultViewport,
+    executablePath: await chromium.executablePath(),
+    headless: chromium.headless
+  })
+}
+
+Create vercel.json:
+{ "functions": { "app/api/auto-fill/route.ts": { "memory": 1024, "maxDuration": 60 } } }
+
+Create /app/api/auto-fill/route.ts — POST { applicationId: string, targetUrl: string }. requireAuth, logRoute. PRO USERS ONLY (check subscription plan, return 403 if free).
+
+Fetch application kit (resume text, cover letter, question answers). getBrowser(). Navigate to targetUrl. generateJSON to analyze page HTML and identify form fields: { fields: [{ selector, fieldType: 'name'|'email'|'phone'|'cover_letter'|'text_answer'|'unknown', label }] }. Fill fields. Take screenshot. NEVER auto-submit. Return { screenshot: base64, fieldsFilled: number }. Always browser.close() in finally block.
+
+Track 'auto_applied'. Start Greenhouse-only.</pre>
+<p class="note">Never auto-submit. User reviews screenshot and submits manually. This keeps Vantage a user tool, not a bot — legally critical.</p>
+</div>
+</div>
+<div class="pc">
+<div class="ph2" onclick="tog(this)"><span class="pt">F2 — Performance + cost audit <span class="pm">~1 hour</span></span><span class="pv">▼</span></div>
+<div class="pb">
+<button class="cpb" onclick="cp(this)">Copy</button>
+<pre>Performance audit across full codebase:
+1. Check route_logs for slowest routes (avg duration_ms > 5000) — optimize those first
+2. Check for Supabase N+1 query patterns — add indexes where needed
+3. Verify all AI calls have withTimeout wrappers
+4. Verify all list queries have .limit(100) unless paginated
+5. Verify all .select('*') replaced with explicit column lists
+6. Add cost logging to costs table: after each AI call insert { user_id, route, estimated_tokens: Math.ceil(promptLength / 4), created_at }
+7. Check no console.log or console.error remain in production paths
+
+Show me every file that needs changes and exactly what to change in each.</pre>
+<span class="ms">Milestone — Launch 3 complete · full 9-feature product · ready for YC application</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+function tog(h){const b=h.nextElementSibling,v=h.querySelector('.pv'),o=b.classList.contains('o');b.classList.toggle('o',!o);v.classList.toggle('o',!o)}
+function togW(h){const b=h.nextElementSibling,v=h.querySelector('.arr'),o=b.classList.contains('o');b.classList.toggle('o',!o);v.classList.toggle('o',!o)}
+function togA(h){const b=h.nextElementSibling,v=h.querySelector('span:last-child'),o=b.classList.contains('o');b.classList.toggle('o',!o);v.textContent=o?'▼':'▲'}
+function cp(btn){const pre=btn.nextElementSibling;navigator.clipboard.writeText(pre.textContent.trim()).then(()=>{btn.textContent='Copied!';btn.classList.add('ok');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok')},2000)})}
+function progressPrefix(){return 'vantage-roadmap-progress:'+location.pathname+':'}
+function attachCheck(el,key,labelSelector){const label=(el.querySelector(labelSelector)?.textContent||key).trim();const keyName=progressPrefix()+key+':'+label;const box=document.createElement('input');box.type='checkbox';box.className='chk';if(localStorage.getItem(keyName)==='1'){box.checked=true;el.classList.add('done')}box.addEventListener('click',e=>e.stopPropagation());box.addEventListener('change',()=>{localStorage.setItem(keyName,box.checked?'1':'0');el.classList.toggle('done',box.checked)});el.prepend(box)}
+function initChecks(){document.querySelectorAll('.wk-hd').forEach((el,i)=>attachCheck(el,'week-'+i,'.wk-lbl'));document.querySelectorAll('.ph2').forEach((el,i)=>attachCheck(el,'prompt-'+i,'.pt'));document.querySelectorAll('.always-hd').forEach((el,i)=>attachCheck(el,'always-'+i,'.always-title'))}
+function resetProgress(){Object.keys(localStorage).filter(k=>k.startsWith(progressPrefix())).forEach(k=>localStorage.removeItem(k));location.reload()}
+initChecks();
+</script>
+</body>
+</html>

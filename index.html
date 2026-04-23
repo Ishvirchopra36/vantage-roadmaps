@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vantage — Roadmap Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & tokens ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f5f4f0;
+  --bg2:       #eceae3;
+  --surface:   #ffffff;
+  --border:    #d8d5cc;
+  --text:      #111110;
+  --muted:     #7a7870;
+  --accent:    #111110;
+  --accent-fg: #f5f4f0;
+  --bar-bg:    #dddad2;
+  --bar-fill-code:    #2563eb;
+  --bar-fill-founder: #059669;
+  --bar-fill-biz:     #d97706;
+  --bar-fill-social:  #7c3aed;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.05);
+}
+
+[data-theme="dark"] {
+  --bg:        #111110;
+  --bg2:       #1a1918;
+  --surface:   #1f1e1c;
+  --border:    #2e2c29;
+  --text:      #f0ede6;
+  --muted:     #7a7870;
+  --accent:    #f0ede6;
+  --accent-fg: #111110;
+  --bar-bg:    #2a2926;
+  --shadow: 0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.2);
+}
+
+html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0;
+  transition: background .2s, color .2s;
+}
+
+/* ── Layout ── */
+.shell {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  gap: 16px;
+}
+
+.wordmark {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.headline {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.subline {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background .15s, border-color .15s;
+  margin-top: 2px;
+}
+.theme-toggle:hover { background: var(--bg2); }
+
+/* ── Overall progress bar ── */
+.overall-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+}
+
+.overall-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.overall-title {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+}
+
+.overall-pct {
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.overall-track {
+  height: 6px;
+  background: var(--bar-bg);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.overall-fill {
+  height: 100%;
+  background: var(--text);
+  border-radius: 99px;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Cards grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ── Roadmap card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  transition: border-color .15s, box-shadow .15s;
+}
+.card:hover {
+  border-color: var(--muted);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.icon-code    { background: #dbeafe; }
+.icon-founder { background: #d1fae5; }
+.icon-biz     { background: #fef3c7; }
+.icon-social  { background: #ede9fe; }
+
+[data-theme="dark"] .icon-code    { background: #1e3a5f; }
+[data-theme="dark"] .icon-founder { background: #064e3b; }
+[data-theme="dark"] .icon-biz     { background: #451a03; }
+[data-theme="dark"] .icon-social  { background: #2e1065; }
+
+.card-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.card-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── Progress bar ── */
+.prog-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prog-track {
+  flex: 1;
+  height: 5px;
+  background: var(--bar-bg);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+.prog-fill.code    { background: var(--bar-fill-code); }
+.prog-fill.founder { background: var(--bar-fill-founder); }
+.prog-fill.biz     { background: var(--bar-fill-biz); }
+.prog-fill.social  { background: var(--bar-fill-social); }
+
+.prog-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+.prog-counts {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── CTA button ── */
+.btn-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: opacity .15s;
+  align-self: flex-start;
+  letter-spacing: .01em;
+}
+.btn-open:hover { opacity: .8; }
+
+.btn-open svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Footer note ── */
+.footer-note {
+  margin-top: 32px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── Animate in ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  animation: fadeUp .35s ease both;
+}
+.card:nth-child(1) { animation-delay: .05s; }
+.card:nth-child(2) { animation-delay: .1s; }
+.card:nth-child(3) { animation-delay: .15s; }
+.card:nth-child(4) { animation-delay: .2s; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header>
+    <div>
+      <div class="wordmark">Vantage</div>
+      <div class="headline">Roadmap Hub</div>
+      <div class="subline">Four tracks, one launch. Track your progress across every roadmap.</div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+  </header>
+
+  <!-- Overall progress -->
+  <div class="overall-card">
+    <div class="overall-label">
+      <span class="overall-title">Overall progress</span>
+      <span class="overall-pct" id="overallPct">—</span>
+    </div>
+    <div class="overall-track">
+      <div class="overall-fill" id="overallFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <div class="grid">
+
+    <!-- Coding -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon icon-code">⌨️</div>
+        <span class="card-badge">CODING</span>
+      </div>
+      <div>
+        <div class="card-title">Coding Roadmap</div>
+        <div class="card-desc">Week-by-week build plan for Vantage — prompts, components, and feature launches across 3 phases.</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-track">
+          <div class="prog-fill code" id="fill-code" style="width:0%"></div>
+        </div>
+        <span class="prog-label" id="pct-code">—</span>
+      </div>
+      <div class="prog-counts" id="counts-code"></div>
+      <a href="vantage_coding_roadmap.html" class="btn-open">
+        Open roadmap
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+
+    <!-- Founder -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon icon-founder">🧭</div>
+        <span class="card-badge">FOUNDER</span>
+      </div>
+      <div>
+        <div class="card-title">Founder Roadmap</div>
+        <div class="card-desc">Validation, user research, traction, and growth tasks. Run in parallel with building.</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-track">
+          <div class="prog-fill founder" id="fill-founder" style="width:0%"></div>
+        </div>
+        <span class="prog-label" id="pct-founder">—</span>
+      </div>
+      <div class="prog-counts" id="counts-founder"></div>
+      <a href="vantage_founder_roadmap.html" class="btn-open">
+        Open roadmap
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+
+    <!-- Business -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon icon-biz">💼</div>
+        <span class="card-badge">BUSINESS</span>
+      </div>
+      <div>
+        <div class="card-title">Business Roadmap</div>
+        <div class="card-desc">Legal setup, Stripe integration, incorporation triggers, funding, and investor strategy.</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-track">
+          <div class="prog-fill biz" id="fill-biz" style="width:0%"></div>
+        </div>
+        <span class="prog-label" id="pct-biz">—</span>
+      </div>
+      <div class="prog-counts" id="counts-biz"></div>
+      <a href="vantage_business_roadmap.html" class="btn-open">
+        Open roadmap
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+
+    <!-- Social -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-icon icon-social">📣</div>
+        <span class="card-badge">SOCIAL</span>
+      </div>
+      <div>
+        <div class="card-title">Social Content Roadmap</div>
+        <div class="card-desc">Content calendar, distribution channels, and community growth plan from Day 1 to Month 6.</div>
+      </div>
+      <div class="prog-row">
+        <div class="prog-track">
+          <div class="prog-fill social" id="fill-social" style="width:0%"></div>
+        </div>
+        <span class="prog-label" id="pct-social">—</span>
+      </div>
+      <div class="prog-counts" id="counts-social"></div>
+      <a href="vantage_social_content_roadmap.html" class="btn-open">
+        Open roadmap
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    Progress is read from your browser's localStorage — same data the roadmaps write.<br>
+    Open a roadmap, check items off, then come back here to see it update.
+  </div>
+</div>
+
+<script>
+/* ── Theme toggle ── */
+(function(){
+  const btn = document.getElementById('themeToggle');
+  const saved = localStorage.getItem('vantage-hub-theme');
+  if(saved === 'dark') { document.documentElement.setAttribute('data-theme','dark'); btn.textContent='☀️'; }
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if(isDark){
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('vantage-hub-theme','light');
+      btn.textContent='🌙';
+    } else {
+      document.documentElement.setAttribute('data-theme','dark');
+      localStorage.setItem('vantage-hub-theme','dark');
+      btn.textContent='☀️';
+    }
+  });
+})();
+
+/* ── Progress reading ──
+  Each roadmap stores keys like:
+    "vantage-roadmap-progress:/path/to/file.html:task:label text"  (founder, biz, social)
+    "vantage-roadmap-progress:/path/to/file.html:week-N:label"     (coding — weeks)
+    "vantage-roadmap-progress:/path/to/file.html:prompt-N:label"   (coding — prompts)
+    "vantage-roadmap-progress:/path/to/file.html:always-N:label"   (coding — always)
+
+  We derive the path by replacing index.html with each roadmap filename, relative
+  to the current location. Works on GitHub Pages regardless of repo/sub-path.
+*/
+
+const ROADMAPS = [
+  {
+    id:       'code',
+    file:     'vantage_coding_roadmap.html',
+    // Coding roadmap uses 'progressPrefix' — same key format, just different total count.
+    // Total checkable items: 14 wk-hd + 61 ph2 + 3 always-hd = 78
+    totalHint: 78,
+  },
+  {
+    id:       'founder',
+    file:     'vantage_founder_roadmap.html',
+    totalHint: 55,
+  },
+  {
+    id:       'biz',
+    file:     'vantage_business_roadmap.html',
+    totalHint: 53,
+  },
+  {
+    id:       'social',
+    file:     'vantage_social_content_roadmap.html',
+    totalHint: 43,
+  },
+];
+
+function getFilePath(filename) {
+  // Build the pathname the roadmap page would have seen.
+  // Current page is index.html (or just '/') — swap filename in.
+  const base = location.pathname.replace(/\/[^/]*$/, '/');
+  return base + filename;
+}
+
+function countProgress(filePath, totalHint) {
+  const prefix = 'vantage-roadmap-progress:' + filePath + ':';
+  let done = 0;
+  let total = totalHint; // fallback
+
+  // Scan all keys with this prefix
+  const keys = Object.keys(localStorage).filter(k => k.startsWith(prefix));
+  const checkedKeys = keys.filter(k => localStorage.getItem(k) === '1');
+  done = checkedKeys.length;
+
+  // If we found more keys than our hint, trust the live data
+  if(keys.length > 0) {
+    total = Math.max(totalHint, keys.length);
+  }
+
+  return { done, total };
+}
+
+function pctStr(done, total) {
+  if(total === 0) return '0%';
+  return Math.round((done / total) * 100) + '%';
+}
+
+function renderProgress() {
+  let totalDone = 0, totalAll = 0;
+
+  ROADMAPS.forEach(r => {
+    const path = getFilePath(r.file);
+    const { done, total } = countProgress(path, r.totalHint);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    document.getElementById('fill-' + r.id).style.width = pct + '%';
+    document.getElementById('pct-' + r.id).textContent = pct + '%';
+    document.getElementById('counts-' + r.id).textContent = done + ' of ~' + total + ' items checked';
+
+    totalDone += done;
+    totalAll  += total;
+  });
+
+  const overallPct = totalAll > 0 ? Math.round((totalDone / totalAll) * 100) : 0;
+  document.getElementById('overallPct').textContent = overallPct + '%';
+  document.getElementById('overallFill').style.width = overallPct + '%';
+}
+
+renderProgress();
+
+// Re-render when user tabs back (they may have checked items in a roadmap)
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'visible') renderProgress();
+});
+window.addEventListener('focus', renderProgress);
+</script>
+</body>
+</html>

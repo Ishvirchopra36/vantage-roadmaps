@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vantage Business Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafafa;color:#111;padding:24px;max-width:900px;margin:0 auto}
+h1{font-size:20px;font-weight:600;margin-bottom:6px}
+.sub{font-size:13px;color:#666;margin-bottom:20px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 14px}
+.theme-btn{font-size:11px;padding:5px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111;cursor:pointer}
+.warn{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;font-size:12px;color:#92400e;margin-bottom:16px;line-height:1.6}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 0 16px;border-bottom:1px solid #e5e7eb;margin-bottom:16px}
+.li{display:flex;align-items:center;gap:6px;font-size:12px;color:#555}
+.lb{width:14px;height:12px;border-radius:0 3px 3px 0;border-top:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}
+.phase{margin-bottom:24px}
+.ph-hdr{padding:11px 15px;border-radius:10px 10px 0 0}
+.p1{background:#F1EFE8;border:1px solid #D3D1C7}
+.p2{background:#E1F5EE;border:1px solid #9FE1CB}
+.p3{background:#FAEEDA;border:1px solid #FAC775}
+.p4{background:#FAECE7;border:1px solid #F5C4B3}
+.p5{background:#E6F1FB;border:1px solid #85B7EB}
+.ph-t{font-size:13px;font-weight:600;color:#111;margin-bottom:2px}
+.ph-s{font-size:11px;color:#555}
+.ph-body{border:1px solid #e5e7eb;border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.row{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:start;padding:10px 14px;border-bottom:1px solid #f0f0f0}
+.row:last-child{border-bottom:none}
+.rl{font-size:11px;color:#999;padding-top:6px;text-align:right;font-weight:500;white-space:nowrap}
+.tasks{display:flex;flex-wrap:wrap;gap:5px}
+.task{font-size:12px;padding:5px 10px;border-radius:7px;border:1px solid #e5e7eb;background:#fff;color:#111;line-height:1.3;border-left-width:2px;display:inline-flex;align-items:flex-start;gap:6px}
+.task.done{opacity:.6;text-decoration:line-through}
+.chk{width:13px;height:13px;accent-color:#111;cursor:pointer;flex-shrink:0;margin-top:1px}
+.tl{border-left-color:#BA7517}
+.tm{border-left-color:#185FA5}
+.tf{border-left-color:#1D9E75}
+.ms{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;border-left:none}
+.skip{background:#f9f9f9;color:#aaa;border:1px dashed #e5e7eb;border-radius:7px;padding:5px 10px;font-size:12px;font-style:italic;border-left:none}
+</style>
+</head>
+<body>
+<h1>Vantage — Business Roadmap</h1>
+<p class="sub">Legal setup, monetization, and funding. Most of this starts at Month 3 or later.</p>
+<div class="top-actions">
+<button class="theme-btn" onclick="resetProgress()">Reset checks</button>
+</div>
+
+<div class="warn">The most important note: In Months 1–2 your only business task is don't spend money you don't have, keep receipts, and focus entirely on getting users. Everything else on this roadmap waits.</div>
+
+<div class="legend">
+<div class="li"><div class="lb" style="border-left:2px solid #BA7517;background:#fff"></div>Legal / admin</div>
+<div class="li"><div class="lb" style="border-left:2px solid #185FA5;background:#fff"></div>Money / pricing</div>
+<div class="li"><div class="lb" style="border-left:2px solid #1D9E75;background:#fff"></div>Funding / investors</div>
+<div class="li"><div style="width:14px;height:12px;border-radius:3px;background:#f0fdf4;border:1px solid #bbf7d0"></div>Milestone</div>
+<div class="li"><div style="width:14px;height:12px;border-radius:3px;background:#f9f9f9;border:1px dashed #e5e7eb"></div>Skip for now</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p1">
+<div class="ph-t">Months 1–2 — While building: minimal business setup</div>
+<div class="ph-s">Do not incorporate yet. Focus on users first.</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Month 1</span><div class="tasks">
+<span class="task tl">Decide: do NOT incorporate yet — sole proprietor is fine until you have revenue or investment</span>
+<span class="task tl">Trademark search: search "Vantage" and "Echelon" on cipo.ic.gc.ca in the software/tech category</span>
+<span class="task tl">Get basic privacy policy + terms using Termly.io — free, takes 20 minutes, required before launch</span>
+<span class="task tm">Open a separate personal bank account for Vantage expenses — not a business account yet</span>
+<span class="task tm">Keep every receipt: Supabase, Vercel, Groq/Gemini API, domain — all deductible later</span>
+<span class="skip">Skip: incorporation, shareholders agreement, formal accounting, HST registration</span>
+</div></div>
+<div class="row"><span class="rl">Month 2</span><div class="tasks">
+<span class="task tl">Research SR&ED: Canadian gov pays back up to 35% of R&D expenses. Note it, file later.</span>
+<span class="task tm">Set up Stripe account — use personal details (Stripe allows sole proprietors)</span>
+<span class="task tm">Create Stripe products: Free ($0) and Pro ($8/month USD)</span>
+<span class="task tm">Price in USD — larger market, perceived premium, Stripe handles CAD conversion automatically</span>
+<span class="skip">Skip: Stripe payouts setup — do this when first payment arrives</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p2">
+<div class="ph-t">Month 3 — First revenue: activate Stripe, start charging</div>
+<div class="ph-s">After MVP launches with real users</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Week 1</span><div class="tasks">
+<span class="task tm">Integrate Stripe webhooks into Vantage — update subscriptions table on payment events</span>
+<span class="task tm">Test the full payment flow end to end with a real card before going live</span>
+<span class="task tm">Enable freemium paywall only when FREEMIUM_ENABLED=true — free limits: 10 tailorings, 10 cover letters, 20 auto-apply, 150 tracked apps, 2 strategy reports, 15 networking drafts, 5 interview sessions</span>
+</div></div>
+<div class="row"><span class="rl">Week 2</span><div class="tasks">
+<span class="task tm">DM 10 most active free users — ask them to pay. Personal message, not automated email.</span>
+<span class="task tm">Offer first month free for early users who upgrade — creates urgency, rewards loyalty</span>
+<span class="task tl">If you collect revenue: track income in a simple spreadsheet for tax purposes</span>
+</div></div>
+<div class="row"><span class="rl">Week 3–4</span><div class="tasks">
+<span class="task tm">Revenue trigger: if MRR hits $500+ or you want investment → incorporate now</span>
+<span class="task tl">Federal incorporation: Corporations Canada online portal, ~$200 CAD, 3-5 business days</span>
+<span class="task tl">Open business bank account after incorporation: TD or RBC startup account, bring incorporation docs</span>
+<span class="ms">Milestone: first paying customer, Stripe live, incorporation decision made</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p3">
+<div class="ph-t">Month 4 — Company setup (only if incorporated)</div>
+<div class="ph-s">Legal foundation and accelerator applications</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Week 1</span><div class="tasks">
+<span class="task tl">Shareholder agreement: if solo founder, use a simple template. Issue yourself founder shares (common shares, low par value).</span>
+<span class="task tl">IP assignment: one-page document assigning Vantage IP from yourself to Echelon Inc. Sign it, file it.</span>
+</div></div>
+<div class="row"><span class="rl">Week 2</span><div class="tasks">
+<span class="task tl">HST: register only when revenue hits $30K CAD in a calendar year — not before</span>
+<span class="task tl">Basic bookkeeping: use Wave (free) or QuickBooks Simple Start (~$20/month). Log every expense and Stripe payment.</span>
+<span class="task tf">Apply for Velocity Fund $25K non-dilutive grant — straightforward process, Waterloo students only</span>
+<span class="skip">Skip: hiring a lawyer for general questions, complex corporate structure, formal board, employment contracts</span>
+</div></div>
+<div class="row"><span class="rl">Week 3–4</span><div class="tasks">
+<span class="task tf">Velocity Garage application — apply to next cohort (space, mentorship, credibility, investor intros)</span>
+<span class="task tf">Research CDL (Creative Destruction Lab) — strong for AI startups, check next session timeline</span>
+<span class="task tm">Build simple financial model: monthly revenue, monthly costs (Supabase + Vercel + API + Stripe fees), runway months remaining</span>
+<span class="ms">Milestone: incorporated, bank account open, Velocity applied, basic bookkeeping running</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p4">
+<div class="ph-t">Months 5–6 — Funding: pre-seed conversations begin</div>
+<div class="ph-s">Only when traction is real: 100+ users, $500+ MRR, strong retention</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Month 5</span><div class="tasks">
+<span class="task tf">Pre-seed readiness check: 100+ users, $500+ MRR, strong week-4 retention, clear WoW growth</span>
+<span class="task tf">Build investor list: 20 Canadian angels + funds — Inovia, BDC, Real Ventures, Panache, relevant angels</span>
+<span class="task tf">Warm intros only — through Velocity network, UW alumni on LinkedIn, professors who know operators</span>
+<span class="task tl">Understand SAFE notes vs priced rounds — at Canadian pre-seed, SAFE is standard. No complex negotiation.</span>
+</div></div>
+<div class="row"><span class="rl">Month 6</span><div class="tasks">
+<span class="task tf">Pitch narrative: problem size, wedge (students in co-op season), traction numbers, ATS data moat, team (you), why now</span>
+<span class="task tf">YC application: if MRR is growing WoW and week-4 retention is strong — apply to next batch</span>
+<span class="task tm">Pre-seed target: $500K–$1M CAD on a SAFE. Cap at $4–6M if metrics are strong.</span>
+<span class="task tl">Lawyer: only when you have a term sheet — not before. Use Fasken, Gowling, or a boutique. ~$3–8K for a SAFE round.</span>
+<span class="ms">Milestone: 3 investor conversations, YC application submitted, pre-seed pipeline or term sheet</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p5">
+<div class="ph-t">Months 7–12 — Scale: post-raise or bootstrapped growth</div>
+<div class="ph-s">After funding decision</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Mo 7–8</span><div class="tasks">
+<span class="task tm">Hire #1 decision: only after raise. First hire is designer or growth person — not another engineer yet.</span>
+<span class="task tl">Employment contract + option grant for first hire — use a startup lawyer for this specific document.</span>
+<span class="task tf">B2B channel: approach university co-op offices — offer institutional Pro accounts</span>
+<span class="task tm">Pricing review: if retention is strong, test raising Pro to $25/month for new users only</span>
+</div></div>
+<div class="row"><span class="rl">Mo 9–12</span><div class="tasks">
+<span class="task tf">Series A prep: $5K+ MRR, strong cohort retention, data moat narrative, team of 3+</span>
+<span class="task tl">SR&ED claim: work with an accountant to file for your R&D expenses — meaningful cash back</span>
+<span class="task tf">Expansion decision: move from students → early professionals only when student market is well-served</span>
+<span class="ms">Milestone: funded, first hire, $5K+ MRR, Series A narrative ready</span>
+</div></div>
+</div>
+</div>
+
+<script>
+function keyPrefix(){return 'vantage-roadmap-progress:'+location.pathname+':'}
+function initChecks(){document.querySelectorAll('.task').forEach((el,i)=>{const label=(el.textContent||'task-'+i).trim();const key=keyPrefix()+'task:'+label;const c=document.createElement('input');c.type='checkbox';c.className='chk';if(localStorage.getItem(key)==='1'){c.checked=true;el.classList.add('done')}c.addEventListener('click',e=>e.stopPropagation());c.addEventListener('change',()=>{localStorage.setItem(key,c.checked?'1':'0');el.classList.toggle('done',c.checked)});el.prepend(c)})}
+function resetProgress(){Object.keys(localStorage).filter(k=>k.startsWith(keyPrefix())).forEach(k=>localStorage.removeItem(k));location.reload()}
+initChecks();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vantage Social Content Roadmap</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fafafa;color:#111;padding:24px;max-width:900px;margin:0 auto}
+h1{font-size:20px;font-weight:600;margin-bottom:6px}
+.sub{font-size:13px;color:#666;margin-bottom:20px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 14px}
+.theme-btn{font-size:11px;padding:5px 10px;border-radius:6px;border:1px solid #e5e7eb;background:#fff;color:#111;cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 0 16px;border-bottom:1px solid #e5e7eb;margin-bottom:16px}
+.li{display:flex;align-items:center;gap:6px;font-size:12px;color:#555}
+.lb{width:14px;height:12px;border-radius:0 3px 3px 0;border-top:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}
+.phase{margin-bottom:24px}
+.ph-hdr{padding:11px 15px;border-radius:10px 10px 0 0}
+.p1{background:#F1EFE8;border:1px solid #D3D1C7}
+.p2{background:#E1F5EE;border:1px solid #9FE1CB}
+.p3{background:#FAEEDA;border:1px solid #FAC775}
+.p4{background:#E6F1FB;border:1px solid #85B7EB}
+.ph-t{font-size:13px;font-weight:600;color:#111;margin-bottom:2px}
+.ph-s{font-size:11px;color:#555}
+.ph-body{border:1px solid #e5e7eb;border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.row{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:start;padding:10px 14px;border-bottom:1px solid #f0f0f0}
+.row:last-child{border-bottom:none}
+.rl{font-size:11px;color:#999;padding-top:6px;text-align:right;font-weight:500;white-space:nowrap}
+.tasks{display:flex;flex-wrap:wrap;gap:5px}
+.task{font-size:12px;padding:5px 10px;border-radius:7px;border:1px solid #e5e7eb;background:#fff;color:#111;line-height:1.3;border-left-width:2px;display:inline-flex;align-items:flex-start;gap:6px}
+.task.done{opacity:.6;text-decoration:line-through}
+.tl{border-left-color:#185FA5}
+.tm{border-left-color:#BA7517}
+.tf{border-left-color:#1D9E75}
+.ms{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;border-left:none}
+.chk{width:13px;height:13px;accent-color:#111;cursor:pointer;flex-shrink:0;margin-top:1px}
+.copy-bank{border:1px solid #dbeafe;background:#eff6ff;border-radius:10px;padding:14px;margin-bottom:18px}
+.copy-bank h2{font-size:14px;margin-bottom:8px}
+.copy-bank p{font-size:12px;color:#374151;margin-bottom:8px;line-height:1.5}
+.copy-block{margin-bottom:10px}
+.copy-block:last-child{margin-bottom:0}
+.copy-label{font-size:12px;font-weight:600;margin-bottom:4px}
+.copy-block pre{background:#fff;border:1px solid #d1d5db;border-radius:6px;padding:10px;font-size:11px;white-space:pre-wrap;line-height:1.55}
+.copy-btn{font-size:11px;padding:4px 10px;border-radius:5px;border:1px solid #d1d5db;background:#fff;color:#374151;cursor:pointer;float:right;margin-bottom:4px}
+.copy-btn.ok{color:#16a34a;border-color:#bbf7d0}
+</style>
+</head>
+<body>
+<h1>Vantage - Social Content Roadmap</h1>
+<p class="sub">Platform-specific posting plan with ready post types. Focus on proof, outcomes, and conversion to waitlist/users.</p>
+<div class="top-actions">
+<button class="theme-btn" onclick="resetProgress()">Reset checks</button>
+</div>
+
+<div class="legend">
+<div class="li"><div class="lb" style="border-left:2px solid #185FA5;background:#fff"></div>Awareness post</div>
+<div class="li"><div class="lb" style="border-left:2px solid #BA7517;background:#fff"></div>Conversion post</div>
+<div class="li"><div class="lb" style="border-left:2px solid #1D9E75;background:#fff"></div>Retention/community post</div>
+<div class="li"><div style="width:14px;height:12px;border-radius:3px;background:#f0fdf4;border:1px solid #bbf7d0"></div>Milestone</div>
+</div>
+
+<div class="copy-bank">
+<h2>Full Copy Bank (Ready To Post)</h2>
+<p>Use these as complete first drafts. Customize only names, links, and screenshots before posting.</p>
+
+<div class="copy-block">
+<div class="copy-label">LinkedIn Post #1 — Launch + waitlist</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>I built Vantage because too many students are getting rejected before a human ever sees their resume.
+
+Vantage helps with 3 things right now:
+1) ATS score breakdown for a real job posting
+2) Resume tailoring based on that job
+3) Cover letter generation that sounds human (not generic)
+
+I’m testing this with students first and I want brutal feedback.
+If you’re applying right now, I’ll personally review your first ATS result and suggest improvements.
+
+Join the waitlist: [LINK]
+If you want early access, comment "early" and I’ll DM you.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Reddit Post #1 — r/cscareerquestions</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Title: I built a tool that scores your resume against a job posting — want honest feedback
+
+I’m a student founder building a job-application tool for students.
+Core flow right now:
+- paste a job URL
+- get ATS-style score + missing keywords
+- generate tailored resume version
+- generate cover letter
+
+I’m not trying to sell anything in this post. I want hard critique from people actually applying.
+If you want, I can run your resume + job posting through it and share the output format so you can roast it.
+
+If this sounds useful, waitlist is here: [LINK]
+If not, I’d still love to know what would make it actually worth using.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Instagram Story Sequence (5 frames)</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Frame 1: Most resumes get filtered before a recruiter reads them.
+Frame 2: I’m building Vantage to show exactly why your resume gets filtered.
+Frame 3: Paste job URL -> see ATS score + missing keywords.
+Frame 4: One click -> tailored resume + cover letter draft.
+Frame 5: Want early access? Join waitlist [LINK] (DM "ATS" for a free first score).</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Instagram DM Script (personal)</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Yo [Name] — quick ask.
+I’m building Vantage to help students with ATS resume matching and application prep.
+If I send you a link, would you try it for 5 minutes and give me brutally honest feedback?
+No pressure if not. I just want real signal before I keep building features.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">TikTok Slideshow Script</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Slide 1 (hook): Your resume might be getting rejected by software, not people.
+Slide 2: Most ATS systems match keywords + structure before recruiters review.
+Slide 3: If your resume misses role-specific terms, your odds drop fast.
+Slide 4: I built Vantage to score your resume against the exact job post.
+Slide 5: It also generates a tailored resume + cover letter draft.
+Slide 6 (CTA): Comment "ATS" and I’ll send the waitlist + free first score.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">X Thread (7 posts)</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>1/ Most students don’t lose interviews. They lose before human review.
+2/ Reason: ATS filters. Missing keywords, weak role alignment, poor structure.
+3/ I’m building Vantage to make this visible before you hit apply.
+4/ Current flow: job URL -> ATS score -> missing keywords -> tailored resume -> cover letter.
+5/ Goal is simple: better first pass rate, less guessing.
+6/ If you’re applying now, I’ll review first outputs manually and share improvements.
+7/ Waitlist: [LINK] | Reply "early" and I’ll DM you directly.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">LinkedIn Post #2 — Social proof update</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Quick Vantage build update:
+- [X] users tested
+- [Y] resumes tailored
+- most common issue found: missing job-specific keywords and weak bullet phrasing
+
+What changed this week:
+- stronger ATS keyword gap detection
+- cleaner tailored resume output
+- better cover-letter quality controls
+
+If you’re actively applying, I’ll still do first-run feedback manually.
+Join waitlist: [LINK]</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Reddit Post #2 — Build-in-public update</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Title: Build update on my student ATS tool - what improved and what still sucks
+
+Update after first testers:
+Improved:
+- clearer ATS score breakdown
+- better missing-keyword extraction
+- less generic resume tailoring output
+Still weak:
+- some edge cases on messy job pages
+- need better handling for unusual resume formats
+
+If anyone wants to test and criticize it, I’ll prioritize fixes based on your feedback.
+Waitlist: [LINK]</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Discord Post — Student server beta request</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Hey everyone — I’m building Vantage, a tool for students to improve job applications.
+Current flow is: paste job link -> ATS score -> missing keywords -> tailored resume + cover letter.
+
+I need 10 people to test and give blunt feedback this week.
+If you’re applying right now, I’ll personally review your first result.
+
+If you want in, reply here or DM me and I’ll send the waitlist link: [LINK]</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Google Doc master post copy (long-form)</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Vantage — Apply smarter, get hired faster.
+
+Problem:
+Students are losing applications before a recruiter even reads their resume. ATS filters and weak role matching kill the first pass.
+
+What Vantage does right now:
+1) ATS-style scoring against a real job post
+2) Missing keyword detection
+3) Tailored resume draft for that role
+4) Cover letter draft that avoids generic language
+5) Application tracking to measure what works
+
+Who this is for:
+Students and new grads actively applying to internships/new grad roles.
+
+What I need from you:
+Use it once with a real role and tell me what is confusing, wrong, or useless.
+I care more about brutal honesty than compliments.
+
+Join waitlist: [LINK]
+If you want fast early access, message me with role + graduation year.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">TikTok talking-head script (45 seconds)</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Hook (0-5s): If your resume keeps getting rejected, it might be software, not your experience.
+
+Middle (5-30s): I built Vantage for students. You paste a job link, it scores your resume like ATS, shows missing keywords, then generates a tailored version and a cover letter draft.
+
+Proof (30-40s): Early testers keep finding role-specific gaps they never noticed before applying.
+
+CTA (40-45s): Comment ATS and I’ll send the waitlist plus a free first score breakdown.</pre>
+</div>
+
+<div class="copy-block">
+<div class="copy-label">Instagram group chat message</div>
+<button class="copy-btn" onclick="cp(this)">Copy</button>
+<pre>Quick favor yall:
+I’m building Vantage to help with ATS resume matching + application prep.
+I need honest testers this week.
+If you’re applying rn, I’ll personally review your first result and give specific edits.
+Waitlist link: [LINK]
+If you test it, please roast it hard so I can fix what actually matters.</pre>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p1">
+<div class="ph-t">Phase 1 - Setup + first post pack (Days 1-3)</div>
+<div class="ph-s">Publish the first wave quickly and start collecting signal.</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Day 1</span><div class="tasks">
+<span class="task tm">Google Doc master post (source of truth): problem, 3 core features, before/after example, waitlist link, CTA "Reply and I will send you a free ATS scan"</span>
+<span class="task tl">LinkedIn launch post: founder story + pain point + 1 screenshot + waitlist CTA</span>
+<span class="task tl">Reddit launch post variant for r/cscareerquestions and r/uwaterloo: no hype, include exact workflow and request blunt feedback</span>
+<span class="task tl">Instagram story sequence (5 frames): hook, pain, product screenshot, quick result, link sticker</span>
+<span class="task tf">Instagram group chat DM script: short personal ask + one screenshot + "can I get honest feedback?"</span>
+</div></div>
+<div class="row"><span class="rl">Day 2</span><div class="tasks">
+<span class="task tl">TikTok slideshow type 1: Hook "Your resume is getting filtered before a human reads it" + 5 slides + CTA</span>
+<span class="task tl">TikTok talking-head type 2: 30-45s demo of URL -> ATS score -> tailored resume flow</span>
+<span class="task tl">X thread: 7 tweets with one concrete ATS improvement example and the exact score delta</span>
+<span class="task tf">Discord post in relevant student servers with transparent founder context and ask for beta testers</span>
+</div></div>
+<div class="row"><span class="rl">Day 3</span><div class="tasks">
+<span class="task tm">Post-mortem sheet: impressions, comments, clicks, waitlist signups, DMs, activation source by platform</span>
+<span class="task tm">Double-down rule: keep only channels with either high intent DMs or signups >1.5% CTR equivalent</span>
+<span class="ms">Milestone: first 30 targeted people reached and baseline channel performance logged</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p2">
+<div class="ph-t">Phase 2 - Weekly content engine (Weeks 1-6)</div>
+<div class="ph-s">Repeatable cadence with platform-native formats.</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Monday</span><div class="tasks">
+<span class="task tl">LinkedIn proof post: one user outcome, one screenshot, one specific lesson</span>
+<span class="task tl">Reddit educational post: ATS myth busting with concrete examples, no direct pitch in first paragraph</span>
+<span class="task tf">Story poll: "Want ATS feedback on your current resume? yes/no" then DM respondents</span>
+</div></div>
+<div class="row"><span class="rl">Wednesday</span><div class="tasks">
+<span class="task tl">TikTok carousel: Hook + 3 mistakes + 3 fixes + CTA to free waitlist tier</span>
+<span class="task tm">Offer post: "Drop role + year and I will send one targeted resume bullet rewrite"</span>
+<span class="task tf">Follow-up DM sequence to everyone who interacted in last 7 days</span>
+</div></div>
+<div class="row"><span class="rl">Friday</span><div class="tasks">
+<span class="task tl">Build-in-public post: shipped this week, upcoming next week, one blocker solved</span>
+<span class="task tm">Soft-convert post: compare Free vs Pro ($8) with clear fit-by-user-type table</span>
+<span class="task tf">Community post: ask for feature vote (ATS scoring, interview prep voice mode, networking drafts)</span>
+<span class="ms">Milestone: consistent weekly cadence live across 4+ platforms</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p3">
+<div class="ph-t">Phase 3 - Post templates by platform (copy-ready structures)</div>
+<div class="ph-s">Use these structures to draft quickly without sounding generic.</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">LinkedIn</span><div class="tasks">
+<span class="task tl">Template: Hook sentence -> short personal credibility -> specific pain -> screenshot proof -> CTA question</span>
+<span class="task tm">Conversion CTA examples: "Comment ATS and I will send a sample score breakdown" / "DM role+resume for first feedback"</span>
+</div></div>
+<div class="row"><span class="rl">Reddit</span><div class="tasks">
+<span class="task tl">Template: context + what you tested + exact result + what failed + ask for critique</span>
+<span class="task tf">Reply workflow: respond to every comment within 12h with useful detail first, link second</span>
+</div></div>
+<div class="row"><span class="rl">TikTok</span><div class="tasks">
+<span class="task tl">Slideshow structure: Slide 1 hook, Slide 2 problem, Slide 3 bad example, Slide 4 fixed example, Slide 5 CTA</span>
+<span class="task tl">Voiceover structure: 5-10s hook, 20s demo, 10s result, 5s CTA</span>
+</div></div>
+<div class="row"><span class="rl">Instagram</span><div class="tasks">
+<span class="task tl">Stories: mini-series (problem, proof, CTA) and 1 poll sticker every week</span>
+<span class="task tf">DM scripts: intro, one personalization line, one ask, optional screenshot</span>
+</div></div>
+</div>
+</div>
+
+<div class="phase">
+<div class="ph-hdr p4">
+<div class="ph-t">Phase 4 - Optimization loop (every 2 weeks)</div>
+<div class="ph-s">Keep only content that compounds.</div>
+</div>
+<div class="ph-body">
+<div class="row"><span class="rl">Biweekly</span><div class="tasks">
+<span class="task tm">Rank top 10 posts by qualified actions (waitlist joins, DMs, activation) not vanity metrics</span>
+<span class="task tm">Cut bottom 30% formats and replace with variants of top performers</span>
+<span class="task tm">Create one long-form recap post per month combining wins, misses, and next experiments</span>
+<span class="task tf">Build testimonials from real users only; avoid generic names or unverifiable quotes</span>
+<span class="ms">Milestone: repeatable social engine with clear CAC-style channel signal</span>
+</div></div>
+</div>
+</div>
+
+<script>
+function keyPrefix(){return 'vantage-roadmap-progress:'+location.pathname+':'}
+function cp(btn){const pre=btn.nextElementSibling;navigator.clipboard.writeText(pre.textContent.trim()).then(()=>{btn.textContent='Copied!';btn.classList.add('ok');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('ok')},1500)})}
+function initChecks(){document.querySelectorAll('.task').forEach((el,i)=>{const label=(el.textContent||'task-'+i).trim();const key=keyPrefix()+'task:'+label;const c=document.createElement('input');c.type='checkbox';c.className='chk';if(localStorage.getItem(key)==='1'){c.checked=true;el.classList.add('done')}c.addEventListener('click',e=>e.stopPropagation());c.addEventListener('change',()=>{localStorage.setItem(key,c.checked?'1':'0');el.classList.toggle('done',c.checked)});el.prepend(c)})}
+function resetProgress(){Object.keys(localStorage).filter(k=>k.startsWith(keyPrefix())).forEach(k=>localStorage.removeItem(k));location.reload()}
+initChecks();
+</script>
+</body>
+</html>
